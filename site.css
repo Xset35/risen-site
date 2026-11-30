@@ -60,6 +60,8 @@ em{font-family:var(--display);font-weight:inherit;font-style:normal}
 .underlink:hover svg,.text-button:hover svg,.fact-link:hover svg{transform:translateX(3px)}
 .file-meta{display:flex;align-items:center;gap:6px;margin-top:13px;color:#b7adb9;font:12px/1.4 var(--mono)}
 .file-meta svg{width:14px;height:14px}
+.download-notice{max-width:52ch;margin-top:14px;padding:8px 12px;border-left:2px solid #e8ad67;background:#171115e8;color:#e8dbcc;font-size:14px;line-height:1.55}
+.download-notice strong{color:#ffcc90}
 .facts{background:var(--panel);color:#f4eef1}
 .facts-grid{display:grid;grid-template-columns:.86fr 1.2fr 1.03fr 1.1fr auto;align-items:center;min-height:91px}
 .fact{display:flex;align-items:center;gap:13px;border-left:1px solid #483741;padding-left:clamp(14px,2.1vw,38px)}
