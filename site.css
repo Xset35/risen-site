@@ -119,6 +119,9 @@ h2{font-size:clamp(37px,3.65vw,60px);line-height:1.04}
 .dispatch time{color:#ff96a2}
 .news-grid h3{font:650 clamp(23px,2.1vw,34px)/1.2 var(--display);letter-spacing:-.045em;margin:6px 0}
 .dispatch p{color:#eee9ed;max-width:49ch}
+.patch-notes::before{background:linear-gradient(0deg,#0c090dfa,#120c10dd 65%,#120c10b8)}
+.patch-notes ul{display:grid;gap:10px;margin-top:16px;padding-left:1.2em;color:#eee9ed;font-size:15px;line-height:1.55}
+.patch-notes li::marker{color:#ff96a2}
 .news-notes{display:grid;align-content:space-between;border-top:1px solid var(--line)}
 .news-notes article{padding:20px 0;border-bottom:1px solid var(--line)}
 .help-band{background:#151116;border-block:1px solid var(--line)}
