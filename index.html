@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070708">
+  <title>RISEN — сервер 7 Days to Die</title>
+  <meta name="description" content="Сервер RISEN в 7 Days to Die. Лаунчер, модификации, условия выживания и первые шаги в игре.">
+  <link rel="icon" href="assets/RisenLauncher.ico">
+  <link rel="preload" as="image" href="assets/blood-moon.jpg">
+  <link rel="preload" href="assets/type/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/type/type.css?v=d36f317a88"><link rel="stylesheet" href="site.css?v=52f3725bac">
+  <script src="catalog.js?v=67939d90d8" defer></script><script src="site.js?v=e61f2e23c3" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body class="home">
+  <a class="skip" href="#main">Перейти к содержимому</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zm6-2v15m8-12v15"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.3"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 13A9 9 0 0 1 11 3.3 9 9 0 1 0 20.7 13Z"/><path d="M17 3v4m-2-2h4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-pc" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8m-4-4v4"/></symbol>
+</defs></svg>
+  <header class="top" id="top"><div class="wrap bar">
+    <a class="brand" href="#main" aria-label="RISEN, на главную"><img src="assets/brand.png" width="478" height="181" alt="RISEN Team"><span class="brand-divider" aria-hidden="true"></span><img class="game-brand" src="assets/7days-logo.png" width="445" height="199" alt="7 Days to Die"></a>
+    <nav id="navigation" aria-label="Главное меню">
+      <a href="#top" aria-current="page">Главная</a>
+      <a href="server.html">О сервере</a><a href="#mods">Модификации</a><a href="#start">Как начать</a><a href="#news">Обновления</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="header-action" href="#community">Сообщество <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+    <button class="menu-icon" id="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div></header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-art"><img src="assets/blood-moon.jpg" alt="Выживший с рюкзаком RISEN смотрит на город под Кровавой луной" width="1536" height="1024" fetchpriority="high"></div>
+      <div class="wrap hero-wrap"><div class="hero-copy">
+        <p class="hero-kicker"><span class="signal" aria-hidden="true"></span>Проект RISEN <b>/</b> PvP-сервер</p>
+        <h1 id="hero-title">Доживи<br><em>до рассвета.</em></h1>
+        <p class="hero-description">Собери отряд, укрепи базу и встреть Кровавую луну на сервере сообщества RISEN.</p>
+        <div class="actions"><a class="button primary" data-download href="https://github.com/Xset35/RISEN-Launcher/releases/latest/download/RisenLauncher.exe"><svg aria-hidden="true"><use href="#i-download"/></svg>Скачать лаунчер</a><a class="underlink" href="#start">Как начать играть <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        <div class="file-meta"><svg aria-hidden="true"><use href="#i-pc"/></svg> Windows <span>·</span> <span id="file-info">Последний релиз на GitHub</span></div>
+      </div></div>
+    </section>
+    <section class="facts" id="server" aria-label="Условия выживания на сервере"><div class="wrap facts-grid">
+      <div class="fact"><svg aria-hidden="true"><use href="#i-cross"/></svg><div><small>Режим игры</small><strong>PvP</strong></div></div>
+      <div class="fact"><svg aria-hidden="true"><use href="#i-map"/></svg><div><small>Размер карты</small><strong>10&#8239;240 × 10&#8239;240</strong></div></div>
+      <div class="fact"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><small>Игровые сутки</small><strong>90 минут</strong></div></div>
+      <div class="fact"><svg aria-hidden="true"><use href="#i-moon"/></svg><div><small>Кровавая луна</small><strong>Раз в 7 дней</strong></div></div>
+      <a class="fact-link" href="server.html">Все настройки мира <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div></section>
+    <section class="section wrap" id="mods"><div class="section-head">
+      <h2>Модификации</h2><button class="text-button" id="open-catalog">Весь каталог <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+    </div><div class="cards" id="featured"></div></section>
+    <section id="start" class="wrap start-section" aria-labelledby="start-title"><div class="start-grid">
+      <div class="start-intro"><div class="start-copy"><h2 id="start-title">Как начать<br><em>играть.</em></h2><p>Понадобятся Windows и установленная в Steam игра 7&nbsp;Days&nbsp;to&nbsp;Die.</p><a class="button primary" data-download href="https://github.com/Xset35/RISEN-Launcher/releases/latest/download/RisenLauncher.exe"><svg aria-hidden="true"><use href="#i-download"/></svg>Скачать лаунчер</a></div></div>
+      <ol class="steps">
+        <li><div><h3>Скачай RISEN Launcher</h3><p>Сохрани файл в удобную папку и открой его.</p></div></li>
+        <li><div><h3>Подготовь сборку</h3><p>В разделе «Папка игры» укажи каталог 7 Days to Die. На главной запусти установку сборки и дождись окончания проверки.</p></div></li>
+        <li><div><h3>Заходи на сервер</h3><p>Когда сервер онлайн и сборка готова, нажми «Играть». Лаунчер запустит игру через Steam и подключит тебя.</p><div class="endpoint">
+  <div class="endpoint-text"><span>Адрес сервера</span><code id="server-address">31.25.241.246:26900</code></div>
+  <button type="button" id="copy-address" aria-label="Скопировать адрес сервера" title="Скопировать адрес сервера"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+</div>
+<small id="copy-status" role="status"></small></div></li>
+      </ol>
+    </div></section>
+    <section class="section wrap" id="news"><div class="section-head"><h2>Обновления</h2></div>
+      <div class="news-grid"><article class="dispatch">
+        <img src="assets/news-outpost.jpg" alt="Освещённый форпост RISEN ночью" width="1100" height="619" loading="lazy">
+        <div><time datetime="2026-11-30">30 ноября 2026</time><h3>Ночной отдых в Project Z</h3><p>На спальнике ночью восстанавливается стрессоустойчивость, даже если поблизости бродят зомби.</p></div>
+      </article><div class="news-notes">
+        <article><time datetime="2026-11-30">30 ноября 2026</time><h3>Поиск в рецептах и чат</h3><p>Поле поиска рецептов получает фокус автоматически. Исправлено переключение каналов чата стрелками.</p></article>
+        <article><time datetime="2026-11-29">29 ноября 2026</time><h3>Подсветка ремонта</h3><p>В меню ремонта территории можно снять выделение повреждённых блоков после анализа.</p></article>
+      </div></div>
+    </section>
+    <section id="faq" class="help-band"><div class="wrap help-grid"><div class="help-intro"><h2>Частые<br><em>вопросы.</em></h2></div>
+      <div class="questions"><details open><summary>Почему кнопка «Играть» неактивна?</summary><p>Дождись завершения проверки сборки. Кнопка станет доступна, когда все моды установлены и лаунчер получит подтверждение, что сервер онлайн.</p></details>
+<details><summary>Нужно ли устанавливать моды вручную?</summary><p>Лаунчер сам скачивает клиентскую сборку. Укажи папку игры и запусти установку из главного окна.</p></details>
+<details><summary>Кто может пользоваться сундуками в привате?</summary><p>Крафт из контейнеров доступен владельцу и принятым союзникам в границах того же активного привата. Участие в группе само по себе такого доступа не даёт.</p></details>
+<details><summary>Как поставить точку дома или попасть к другу?</summary><p>Введи <code>/sethome</code> на своей базе. Команда <code>/home</code> вернёт тебя домой. Для перемещения к другу введи <code>/tpa ник</code> и дождись его согласия.</p></details>
+<details><summary>Где посмотреть, сколько игроков сейчас онлайн?</summary><p>Открой главную страницу лаунчера. В карточке «Игровой сервер» отображается число игроков. Круговая стрелка обновляет сведения.</p></details></div></div></section>
+  </main>
+  <footer id="community">
+    <section class="wrap bug-report" id="bug-report" aria-labelledby="bug-report-title">
+      <div>
+        <h2 id="bug-report-title">Нашли ошибку?</h2>
+        <p>Напишите сообществу RISEN во ВКонтакте. Расскажите, где возникла ошибка и как её повторить. Если есть скриншот или видео, приложите их к сообщению.</p>
+      </div>
+      <a class="button primary" href="https://vk.me/7dtd_risen" target="_blank" rel="noopener noreferrer">Сообщить об ошибке в VK <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+    </section>
+    <div class="wrap footer-main">
+    <div class="footer-about"><a href="#main" aria-label="На главную"><img src="assets/brand.png" width="478" height="181" alt="RISEN Team" loading="lazy"></a><p>Игровое сообщество<br>7 Days to Die</p></div>
+    <div class="footer-links"><a href="https://vk.ru/7dtd_risen" target="_blank" rel="noopener noreferrer">ВКонтакте <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://discord.com/invite/3B7DFuBUQ" target="_blank" rel="noopener noreferrer">Discord <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="#main">Наверх ↑</a></div>
+  </div></footer>
+  <dialog id="catalog-dialog" aria-labelledby="catalog-title"><div class="dialog-head"><div><h2 id="catalog-title">Каталог модов</h2></div><button class="close" data-close aria-label="Закрыть">×</button></div><div class="filter"><label>Поиск<input id="search" type="search" placeholder="Название или описание"></label><label>Категория<select id="category"><option value="">Все категории</option></select></label></div><p class="results" id="results" role="status"></p><div id="catalog-items" class="catalog-items"></div></dialog>
+<dialog id="mod-dialog" aria-labelledby="mod-title"><button class="close float-close" data-close aria-label="Закрыть">×</button><img id="mod-photo" alt=""><div class="mod-body"><div id="mod-category" class="eyebrow"></div><h2 id="mod-title"></h2><p id="mod-description"></p><ul id="mod-tips"></ul></div></dialog>
+</body></html>

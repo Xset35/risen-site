@@ -1,0 +1,36 @@
+.world-hero{position:relative;isolation:isolate;overflow:hidden;background:#171117;color:var(--ink)}
+.world-hero::before{content:'';position:absolute;inset:0 0 0 auto;width:77%;z-index:-1;background:linear-gradient(100deg,#180b12aa,#2110181c),url('assets/atlas-map.jpg') center 51%/cover;filter:grayscale(1);mask-image:linear-gradient(90deg,transparent,#000 50%)}
+.world-cover{min-height:clamp(240px,25vw,365px);display:flex;align-items:center;padding-block:28px 38px}
+.back-link{font-size:13px;color:#ffabb5;display:inline-block;padding-block:5px;border-bottom:1px solid #945363}
+.world-cover h1{font-size:clamp(51px,4.8vw,80px);line-height:.99;margin:18px 0 0}
+.world-cover h1{font-weight:750}.world-cover em{color:#ff6c7f}.world-hero{border-bottom:1px solid #52343d}.world-hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(100deg,transparent 48%,#7b122d42)}
+.world-layout{display:grid;grid-template-columns:minmax(205px,.58fr) minmax(0,1.7fr);gap:clamp(30px,6vw,110px);padding-block:clamp(35px,5vw,81px)}
+.world-aside{align-self:start;position:sticky;top:22px}
+.rule-tools label{font-size:19px;letter-spacing:-.04em;margin-bottom:8px}
+.rule-tools input{height:45px}
+.rule-tools .text-button{margin-top:8px}
+.rule-result{margin-top:13px;color:var(--muted);font:13px/1.45 var(--mono)}
+.world-groups{align-self:start;display:grid;gap:8px}
+.rule-group{background:linear-gradient(100deg,#211a21,#151217);border:1px solid #42343e;border-radius:10px;padding-inline:16px}.rule-group[open]{border-color:#814251}
+.rule-group summary{display:flex;gap:16px;align-items:center;font:600 clamp(20px,1.7vw,27px)/1.3 var(--sans);letter-spacing:-.028em;padding:18px 4px}
+.rule-group summary span{flex:1}
+.rule-group summary small{color:var(--muted);font:13px var(--mono)}
+.rule-group summary::after{content:'+';display:grid;place-items:center;width:29px;height:29px;flex:none;border-radius:50%;border:1px solid #664b58;color:var(--red);font:22px/1 var(--sans)}
+.rule-group[open] summary::after{content:'−';background:var(--panel);color:var(--ink);border-color:#a0556b}
+.rule-group dl{margin:0 0 22px}
+.rule-group dl>div{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;padding:10px 14px;font-size:14px;line-height:1.45}
+.rule-group dl>div:nth-child(odd){background:#241b23}
+.rule-group dt,.rule-group dd{overflow-wrap:anywhere}
+.rule-group dd{margin:0;font-weight:600}
+@media(max-width:740px){
+  .world-hero::before{width:100%;opacity:.72}
+  .world-cover{min-height:220px}
+  .world-cover h1{font-size:clamp(33px,7.8vw,57px)}
+  .world-layout{grid-template-columns:1fr;gap:22px}
+  .world-aside{position:static}
+  .rule-group summary{font-size:23px;padding:15px 1px}
+}
+@media(max-width:480px){
+  .rule-group dl>div{grid-template-columns:1fr;gap:2px;padding:10px}
+  .rule-group summary{gap:9px}
+}

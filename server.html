@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#070708">
+  <title>О сервере — настройки мира RISEN</title>
+  <meta name="description" content="Полный справочник настроек сервера RISEN в 7 Days to Die.">
+  <link rel="icon" href="assets/RisenLauncher.ico">
+  <link rel="preload" as="image" href="assets/atlas-map.jpg">
+  <link rel="preload" href="assets/type/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/type/type.css?v=d36f317a88"><link rel="stylesheet" href="site.css?v=52f3725bac">
+  <link rel="stylesheet" href="world.css?v=d5b83508a5"><script src="world.js" defer></script>
+  <script src="navigation.js" defer></script>
+</head>
+<body class="world">
+  <a class="skip" href="#rules">Перейти к настройкам</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zm6-2v15m8-12v15"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.3"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 13A9 9 0 0 1 11 3.3 9 9 0 1 0 20.7 13Z"/><path d="M17 3v4m-2-2h4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h2"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol id="i-pc" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8m-4-4v4"/></symbol>
+</defs></svg>
+  <header class="top"><div class="wrap bar">
+    <a class="brand" href="index.html" aria-label="RISEN, на главную"><img src="assets/brand.png" width="478" height="181" alt="RISEN Team"><span class="brand-divider" aria-hidden="true"></span><img class="game-brand" src="assets/7days-logo.png" width="445" height="199" alt="7 Days to Die"></a>
+    <nav id="navigation" aria-label="Главное меню">
+      <a href="index.html#top">Главная</a>
+      <a href="server.html" aria-current="page">О сервере</a><a href="index.html#mods">Модификации</a><a href="index.html#start">Как начать</a><a href="index.html#news">Обновления</a><a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="header-action" href="index.html#community">Сообщество <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+    <button class="menu-icon" id="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div></header>
+  <main>
+    <header class="world-hero"><div class="wrap world-cover"><div>
+      <a href="index.html#server" class="back-link">← На главную</a>
+      <h1>Настройки<br><em>игрового мира.</em></h1>
+    </div></div></header>
+    <section id="rules" class="wrap world-layout" aria-label="Все настройки игрового мира">
+      <div class="world-aside"><div class="rule-tools" hidden>
+        <label for="rule-query">Найти настройку</label>
+        <input id="rule-query" type="search" placeholder="Например, размер привата" autocomplete="off">
+        <button class="text-button" id="rule-clear" type="button" hidden>Сбросить поиск</button>
+      </div><p class="rule-result" role="status"></p></div>
+      <div class="world-groups"><details class="rule-group">
+        <summary><span>Мир и игроки</span><small aria-hidden="true">9</small></summary>
+        <dl>
+          <div><dt>Режим игры</dt><dd>PvP, включая союзников</dd></div>
+          <div><dt>Размер карты</dt><dd>10 240 × 10 240</dd></div>
+          <div><dt>Мест на сервере</dt><dd>10</dd></div>
+          <div><dt>Совместная игра между платформами</dt><dd>выключена</dd></div>
+          <div><dt>Радиус распределения опыта группы</dt><dd>200 м</dd></div>
+          <div><dt>Размер привата</dt><dd>41 блок</dd></div>
+          <div><dt>Срок действия привата</dt><dd>30 дней</dd></div>
+          <div><dt>Максимум зомби на сервере</dt><dd>64</dd></div>
+          <div><dt>Максимум животных</dt><dd>50</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Персонаж</span><small aria-hidden="true">33</small></summary>
+        <dl>
+          <div><dt>Урон в дальнем бою</dt><dd>65%</dd></div>
+          <div><dt>Урон в ближнем бою</dt><dd>65%</dd></div>
+          <div><dt>Урон по блокам</dt><dd>100%</dd></div>
+          <div><dt>Урон поверхностям</dt><dd>100%</dd></div>
+          <div><dt>Множитель при попадании в голову</dt><dd>100%</dd></div>
+          <div><dt>Входящий урон по игроку</dt><dd>200%</dd></div>
+          <div><dt>Скорость ходьбы</dt><dd>100%</dd></div>
+          <div><dt>Скорость бега</dt><dd>100%</dd></div>
+          <div><dt>Скорость пригнувшись</dt><dd>100%</dd></div>
+          <div><dt>Скорость бега в приседе</dt><dd>100%</dd></div>
+          <div><dt>Сила прыжка</dt><dd>100%</dd></div>
+          <div><dt>Восстановление выносливости</dt><dd>100%</dd></div>
+          <div><dt>Расход выносливости</dt><dd>100%</dd></div>
+          <div><dt>Коэффициент опыта</dt><dd>75%</dd></div>
+          <div><dt>Показывать опыт</dt><dd>Всё</dd></div>
+          <div><dt>Бонус за показатель уровня</dt><dd>Да</dd></div>
+          <div><dt>Скорость получения очков навыков</dt><dd>1</dd></div>
+          <div><dt>Число очков навыка</dt><dd>1</dd></div>
+          <div><dt>Усиление нового игрока</dt><dd>Да</dd></div>
+          <div><dt>Штраф смерти</dt><dd>Только опыт</dd></div>
+          <div><dt>Потеря при смерти</dt><dd>Нет</dd></div>
+          <div><dt>Число теряемых предметов</dt><dd>1-3</dd></div>
+          <div><dt>Износ при смерти</dt><dd>Нет</dd></div>
+          <div><dt>Величина износа при смерти</dt><dd>10%</dd></div>
+          <div><dt>Потери при смерти</dt><dd>Нет</dd></div>
+          <div><dt>Потери при выходе</dt><dd>Нет</dd></div>
+          <div><dt>Множитель голода</dt><dd>100%</dd></div>
+          <div><dt>Множитель жажды</dt><dd>100%</dd></div>
+          <div><dt>Шанс инфекции</dt><dd>100%</dd></div>
+          <div><dt>Скорость развития инфекции</dt><dd>100%</dd></div>
+          <div><dt>Множитель размера стопки</dt><dd>500%</dd></div>
+          <div><dt>Ячейки перегрузки</dt><dd>По умолчанию</dd></div>
+          <div><dt>Возврат за банку</dt><dd>50%</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Зомби и животные</span><small aria-hidden="true">26</small></summary>
+        <dl>
+          <div><dt>Появление врагов</dt><dd>Да</dd></div>
+          <div><dt>Макс. уровень врагов</dt><dd>Элитные</dd></div>
+          <div><dt>Плотность врагов в день</dt><dd>По умолчанию</dd></div>
+          <div><dt>Возрождение врагов днем</dt><dd>По умолчанию</dd></div>
+          <div><dt>Плотность животных в день</dt><dd>По умолчанию</dd></div>
+          <div><dt>Возрождение животных в день</dt><dd>По умолчанию</dd></div>
+          <div><dt>Плотность врагов ночью</dt><dd>По умолчанию</dd></div>
+          <div><dt>Возрождение врагов ночью</dt><dd>По умолчанию</dd></div>
+          <div><dt>Плотность животных ночью</dt><dd>По умолчанию</dd></div>
+          <div><dt>Возрождение животных ночью</dt><dd>По умолчанию</dd></div>
+          <div><dt>Урон от врагов</dt><dd>100%</dd></div>
+          <div><dt>Урон по существам</dt><dd>100%</dd></div>
+          <div><dt>Урон по блоку от врагов</dt><dd>100%</dd></div>
+          <div><dt>Урон по блоку во время кровавой луны</dt><dd>100%</dd></div>
+          <div><dt>Режим попаданий в голову</dt><dd>Нет</dd></div>
+          <div><dt>Шкалы здоровья существ</dt><dd>Нет</dd></div>
+          <div><dt>Показывать урон по существам</dt><dd>Нет</dd></div>
+          <div><dt>Дневная скорость зомби</dt><dd>Ходьба</dd></div>
+          <div><dt>Ночная скорость зомби</dt><dd>Спринт</dd></div>
+          <div><dt>Скорость диких зомби</dt><dd>Спринт</dd></div>
+          <div><dt>Скорость зомби во время КЛ</dt><dd>Спринт</dd></div>
+          <div><dt>Чувствительность безумных зомби</dt><dd>Отключено</dd></div>
+          <div><dt>Режим запаха ИИ</dt><dd>Кошмар</dd></div>
+          <div><dt>Ярость у зомби</dt><dd>15%</dd></div>
+          <div><dt>Навык копания у зомби</dt><dd>Да</dd></div>
+          <div><dt>Зомби едят животных</dt><dd>Да</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Время и события</span><small aria-hidden="true">23</small></summary>
+        <dl>
+          <div><dt>Глобальный этап игры</dt><dd>По умолчанию</dd></div>
+          <div><dt>Этап игры биома</dt><dd>По умолчанию</dd></div>
+          <div><dt>Прогресс в биоме</dt><dd>Да</dd></div>
+          <div><dt>Воздействие температуры</dt><dd>Да</dd></div>
+          <div><dt>Макс. уровень технологии</dt><dd>Техн. 3</dd></div>
+          <div><dt>Рабочие станции в пустошах</dt><dd>Нет</dd></div>
+          <div><dt>Частота кровавой луны</dt><dd>Дней: 7</dd></div>
+          <div><dt>Диапазон кровавой луны</dt><dd>Дней: 0</dd></div>
+          <div><dt>Счетчик кровавой луны</dt><dd>Враги: 10</dd></div>
+          <div><dt>Предупреждение о кровавой луне</dt><dd>Утро</dd></div>
+          <div><dt>Сброс груза с самолета</dt><dd>Дней: 3</dd></div>
+          <div><dt>Вариативность воздушных сбросов</dt><dd>Нет</dd></div>
+          <div><dt>Частота бурь</dt><dd>100%</dd></div>
+          <div><dt>Предупреждение о бурях</dt><dd>Да</dd></div>
+          <div><dt>Чувствительность карты активности</dt><dd>По умолчанию</dd></div>
+          <div><dt>24-часовой цикл</dt><dd>90 мин</dd></div>
+          <div><dt>Длительность светлого времени дня</dt><dd>18 ч</dd></div>
+          <div><dt>Метка сброса груза</dt><dd>Да</dd></div>
+          <div><dt>Разрешить карту</dt><dd>Да</dd></div>
+          <div><dt>Разрешить компас</dt><dd>Да</dd></div>
+          <div><dt>Разрешить экранные маркеры</dt><dd>Да</dd></div>
+          <div><dt>Показать информацию о местоположении</dt><dd>Да</dd></div>
+          <div><dt>Показывать день и время</dt><dd>Да</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Добыча и ресурсы</span><small aria-hidden="true">25</small></summary>
+        <dl>
+          <div><dt>Макс. качество добычи</dt><dd>По умолчанию</dd></div>
+          <div><dt>Глобальная эффективность поиска добычи</dt><dd>По умолчанию</dd></div>
+          <div><dt>Эффективность поиска добычи в биоме</dt><dd>По умолчанию</dd></div>
+          <div><dt>Эффективность поиска добычи в важных объектах</dt><dd>По умолчанию</dd></div>
+          <div><dt>Дней до повторного появления добычи</dt><dd>7</dd></div>
+          <div><dt>Таймер добычи</dt><dd>100%</dd></div>
+          <div><dt>Частота появления добычи</dt><dd>100%</dd></div>
+          <div><dt>Количество добычи</dt><dd>100%</dd></div>
+          <div><dt>Количество еды</dt><dd>100%</dd></div>
+          <div><dt>Количество напитков</dt><dd>100%</dd></div>
+          <div><dt>Количество медикаментов</dt><dd>100%</dd></div>
+          <div><dt>Количество боеприпасов</dt><dd>100%</dd></div>
+          <div><dt>Количество ресурсов</dt><dd>100%</dd></div>
+          <div><dt>Количество брони</dt><dd>100%</dd></div>
+          <div><dt>Количество оружия ближнего боя</dt><dd>100%</dd></div>
+          <div><dt>Количество оружия дальнего боя</dt><dd>100%</dd></div>
+          <div><dt>Количество валюты</dt><dd>100%</dd></div>
+          <div><dt>Количество журналов</dt><dd>100%</dd></div>
+          <div><dt>Изобилие книг</dt><dd>100%</dd></div>
+          <div><dt>Шанс карты сокровищ</dt><dd>100%</dd></div>
+          <div><dt>Выработка руды</dt><dd>100%</dd></div>
+          <div><dt>Урожайность</dt><dd>100%</dd></div>
+          <div><dt>Выход семян</dt><dd>100%</dd></div>
+          <div><dt>Выработка ресурсов</dt><dd>100%</dd></div>
+          <div><dt>Рост урожая</dt><dd>100%</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Изготовление</span><small aria-hidden="true">23</small></summary>
+        <dl>
+          <div><dt>Прогрессия при изготовлении</dt><dd>Да</dd></div>
+          <div><dt>Макс. уровень изготовленного</dt><dd>По умолчанию</dd></div>
+          <div><dt>Очки развития от журналов</dt><dd>1</dd></div>
+          <div><dt>Создание из рюкзака</dt><dd>Да</dd></div>
+          <div><dt>Создание на рабочих станциях</dt><dd>Да</dd></div>
+          <div><dt>Тип плавки</dt><dd>Плавка</dd></div>
+          <div><dt>Таймер изготовления</dt><dd>100%</dd></div>
+          <div><dt>Стоимость изготовления</dt><dd>100%</dd></div>
+          <div><dt>Выработка при изготовлении</dt><dd>100%</dd></div>
+          <div><dt>Выработка при разборке</dt><dd>100%</dd></div>
+          <div><dt>Время работы коллектора росы</dt><dd>100%</dd></div>
+          <div><dt>Выработка коллектора росы</dt><dd>100%</dd></div>
+          <div><dt>Ввод в коллектор росы</dt><dd>100%</dd></div>
+          <div><dt>Срок работы пасеки</dt><dd>100%</dd></div>
+          <div><dt>Выработка пасеки</dt><dd>100%</dd></div>
+          <div><dt>Ввод в пасеку</dt><dd>100%</dd></div>
+          <div><dt>Время курятника</dt><dd>100%</dd></div>
+          <div><dt>Выработка курятника</dt><dd>100%</dd></div>
+          <div><dt>Вложения в курятник</dt><dd>100%</dd></div>
+          <div><dt>Событие «Куриный стресс»</dt><dd>Случайный выбор</dd></div>
+          <div><dt>Износ предметов</dt><dd>По умолчанию</dd></div>
+          <div><dt>Способ починки</dt><dd>Оба</dd></div>
+          <div><dt>Износ при починке</dt><dd>Нет</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Торговцы</span><small aria-hidden="true">14</small></summary>
+        <dl>
+          <div><dt>Торговля включена</dt><dd>Да</dd></div>
+          <div><dt>Торговые автоматы включены</dt><dd>Да</dd></div>
+          <div><dt>Время торговли</dt><dd>По умолчанию</dd></div>
+          <div><dt>Защита торговцев</dt><dd>Да</dd></div>
+          <div><dt>Диалоговое окно торговли</dt><dd>Да</dd></div>
+          <div><dt>Глобальный этап торговли</dt><dd>По умолчанию</dd></div>
+          <div><dt>Макс. качество у торговцев</dt><dd>По умолчанию</dd></div>
+          <div><dt>Количество предметов у торговцев</dt><dd>Очень высок.</dd></div>
+          <div><dt>Количество предметов у торговых автоматов</dt><dd>Очень высок.</dd></div>
+          <div><dt>Сброс торговцев</dt><dd>Дней: 7</dd></div>
+          <div><dt>Сброс торговых автоматов</dt><dd>По умолчанию</dd></div>
+          <div><dt>Цена продажи</dt><dd>100%</dd></div>
+          <div><dt>Цена покупки</dt><dd>100%</dd></div>
+          <div><dt>Предел покупки торговцами</dt><dd>3</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Задания</span><small aria-hidden="true">10</small></summary>
+        <dl>
+          <div><dt>Испытания</dt><dd>Да</dd></div>
+          <div><dt>Задания</dt><dd>Да</dd></div>
+          <div><dt>Начальные испытания</dt><dd>Да</dd></div>
+          <div><dt>Начальное задание</dt><dd>Да</dd></div>
+          <div><dt>Торговые маршруты</dt><dd>Да</dd></div>
+          <div><dt>Задания с закопанными припасами</dt><dd>Да</dd></div>
+          <div><dt>Задания с важными объектами</dt><dd>Да</dd></div>
+          <div><dt>Заданий на уровень</dt><dd>10</dd></div>
+          <div><dt>Заданий в день</dt><dd>10</dd></div>
+          <div><dt>Начальные очки навыков</dt><dd>4</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Транспорт и прочее</span><small aria-hidden="true">11</small></summary>
+        <dl>
+          <div><dt>Расход топлива в транспорте</dt><dd>75%</dd></div>
+          <div><dt>Урон по существам от транспорта</dt><dd>125%</dd></div>
+          <div><dt>Урон по блоку от транспорта</dt><dd>75%</dd></div>
+          <div><dt>Урон от столкновений</dt><dd>75%</dd></div>
+          <div><dt>Выход электроэнергии</dt><dd>100%</dd></div>
+          <div><dt>Празднование убийства</dt><dd>Нет</dd></div>
+          <div><dt>Большие головы</dt><dd>Нет</dd></div>
+          <div><dt>Мелкие зомби</dt><dd>Нет</dd></div>
+          <div><dt>Гравитация</dt><dd>100%</dd></div>
+          <div><dt>Дурашливые звуки</dt><dd>Нет</dd></div>
+          <div><dt>Черно-белые цвета</dt><dd>Нет</dd></div>
+        </dl>
+      </details></div>
+    </section>
+  </main>
+  <footer id="community">
+    <section class="wrap bug-report" id="bug-report" aria-labelledby="bug-report-title">
+      <div>
+        <h2 id="bug-report-title">Нашли ошибку?</h2>
+        <p>Напишите сообществу RISEN во ВКонтакте. Расскажите, где возникла ошибка и как её повторить. Если есть скриншот или видео, приложите их к сообщению.</p>
+      </div>
+      <a class="button primary" href="https://vk.me/7dtd_risen" target="_blank" rel="noopener noreferrer">Сообщить об ошибке в VK <svg aria-hidden="true"><use href="#i-external"/></svg></a>
+    </section>
+    <div class="wrap footer-main">
+    <div class="footer-about"><a href="index.html" aria-label="На главную"><img src="assets/brand.png" width="478" height="181" alt="RISEN Team" loading="lazy"></a><p>Игровое сообщество<br>7 Days to Die</p></div>
+    <div class="footer-links"><a href="https://vk.ru/7dtd_risen" target="_blank" rel="noopener noreferrer">ВКонтакте <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://discord.com/invite/3B7DFuBUQ" target="_blank" rel="noopener noreferrer">Discord <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="#rules">Наверх ↑</a></div>
+  </div></footer>
+</body></html>
