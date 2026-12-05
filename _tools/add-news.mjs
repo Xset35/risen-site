@@ -3,10 +3,10 @@ import { createHash } from 'node:crypto';
 
 if (process.argv.length !== 3) throw new Error('Использование: node _tools/add-news.mjs новость.json');
 const story = JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, ''));
-const { date, title, paragraphs } = story;
+const { date, title, summary, paragraphs } = story;
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !hasText(title) ||
-    !Array.isArray(paragraphs) || !paragraphs.length || !paragraphs.every(hasText)) {
+    (summary !== undefined && !hasText(summary)) || !Array.isArray(paragraphs) || !paragraphs.length || !paragraphs.every(hasText)) {
   throw new Error('Нужны дата в формате ГГГГ-ММ-ДД, заголовок и массив абзацев.');
 }
 const day = new Date(date + 'T00:00:00Z');
@@ -14,9 +14,13 @@ if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date) 
 const dateLabel = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(day);
 const escape = text => text.trim().replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const heading = '<h3>' + escape(title) + '</h3>';
+const articleParagraphs = paragraphs.map(text => '<p>' + escape(text) + '</p>');
+const preview = summary ?? paragraphs[0];
+const extra = summary ? articleParagraphs : articleParagraphs.slice(1);
 const body = [
   '<time datetime="' + date + '">' + dateLabel + ' ' + date.slice(0, 4) + '</time>',
-  heading, ...paragraphs.map(text => '<p>' + escape(text) + '</p>')
+  heading, '<p>' + escape(preview) + '</p>',
+  ...(extra.length ? ['<details class="news-detail"><summary>Подробнее</summary>', ...extra, '</details>'] : [])
 ].join('\n');
 
 function illustrationTag(illustration) {
