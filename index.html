@@ -8,8 +8,8 @@
   <link rel="icon" href="assets/RisenLauncher.ico">
   <link rel="preload" as="image" href="assets/blood-moon.jpg">
   <link rel="preload" href="assets/type/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/type/type.css?v=d36f317a88"><link rel="stylesheet" href="site.css?v=72565eaa48">
-  <script src="catalog.js?v=38c8339bf3" defer></script><script src="site.js?v=e61f2e23c3" defer></script>
+  <link rel="stylesheet" href="assets/type/type.css?v=d36f317a88"><link rel="stylesheet" href="site.css?v=f3dbc1bac6">
+  <script src="catalog.js?v=38c8339bf3" defer></script><script src="site.js?v=935de362a8" defer></script>
   <script src="navigation.js" defer></script>
 </head>
 <body class="home">
@@ -75,20 +75,23 @@
       <div class="news-grid"><article class="dispatch patch-notes">
         <img src="assets/news-outpost.jpg" alt="Освещённый форпост RISEN ночью" width="1100" height="619" loading="lazy">
         <div>
-          <time datetime="2026-12-02">2 декабря 2026</time>
-          <h3>Двери по гудку и перенос предметов</h3>
-          <dl>
-            <div>
-              <dt>Двери и ворота</dt>
-              <dd>Подъедь к дверям или воротам и посигналь один раз, чтобы открыть их. Второй гудок закроет их. У торговца это работает в часы работы. Чужие приваты и замки по-прежнему защищены.</dd>
-            </div>
-            <div>
-              <dt>Перенос предметов</dt>
-              <dd>Нажми ПКМ по стопке в рюкзаке, введи количество и подтверди. Если открыт сундук, выбранные предметы переместятся в него. Без сундука они попадут в свободную ячейку рюкзака, а если он полон — на курсор.</dd>
-            </div>
-          </dl>
+          <div id="update-text">
+            <time datetime="2026-12-05">5 декабря 2026</time>
+            <h3>Автокрафт в терминале</h3>
+            <p>Во вкладке «Автокрафт» теперь видно, что можно изготовить на подключённых станциях и в каком количестве. Терминал складывает запасы со всех дисков и вычитает материалы, занятые другими заказами. Десяти свободных камней хватит на два костра, даже если камни лежат на разных дисках.</p>
+            <p>Для брони учитываются материалы, нужные именно для её качества. В рецептах с автомобильными аккумуляторами первым расходуется подходящий аккумулятор самого низкого качества.</p>
+            <p>Список обновляется, когда ты добавляешь или забираешь материалы. Исправлена ошибка, из-за которой при долгом ответе сервера вкладка оставалась пустой.</p>
+          </div>
+          <div class="update-actions">
+            <button type="button" class="text-button" id="copy-update"><svg aria-hidden="true"><use href="#i-copy"/></svg>Скопировать текст</button>
+            <small id="update-copy-status" role="status"></small>
+          </div>
         </div>
       </article><div class="news-notes">
+        <article><time datetime="2026-12-02">2 декабря 2026</time><h3>Двери по гудку и перенос предметов</h3>
+          <p>Подъедь к дверям или воротам и посигналь один раз, чтобы открыть их. Второй гудок закроет их. У торговца это работает в часы работы. Чужие приваты и замки по-прежнему защищены.</p>
+          <p>Нажми ПКМ по стопке в рюкзаке, введи количество и подтверди. Если открыт сундук, выбранные предметы переместятся в него. Без сундука они попадут в свободную ячейку рюкзака, а если он полон — на курсор.</p>
+        </article>
         <article><time datetime="2026-11-30">30 ноября 2026</time><h3>Ночной отдых в Project Z</h3><p>На спальнике ночью восстанавливается стрессоустойчивость, даже если поблизости бродят зомби.</p></article>
         <article><time datetime="2026-11-30">30 ноября 2026</time><h3>Поиск в рецептах и чат</h3><p>Поле поиска рецептов получает фокус автоматически. Исправлено переключение каналов чата стрелками.</p></article>
         <article><time datetime="2026-11-29">29 ноября 2026</time><h3>Подсветка ремонта</h3><p>В меню ремонта территории можно снять выделение повреждённых блоков после анализа.</p></article>

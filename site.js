@@ -189,15 +189,24 @@ catalogButton.addEventListener("click",()=>{
 byId("search").addEventListener("input",filterCatalog);
 byId("category").addEventListener("change",filterCatalog);
 
-const copy=byId("copy-address");
-copy.addEventListener("click",async()=>{
-  const address=byId("server-address");
-  try {
-    await navigator.clipboard.writeText(address.textContent);
-    byId("copy-status").textContent="Адрес скопирован";
-  } catch {
-    const range=document.createRange();range.selectNodeContents(address);
-    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-    byId("copy-status").textContent="Адрес выделен для копирования";
-  }
-});
+function enableCopy(button, content, status, getText, success, fallback) {
+  button.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(getText(content));
+      status.textContent = success;
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(content);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = fallback;
+    }
+  });
+}
+
+enableCopy(byId("copy-address"), byId("server-address"), byId("copy-status"),
+  address => address.textContent, "Адрес скопирован", "Адрес выделен для копирования");
+enableCopy(byId("copy-update"), byId("update-text"), byId("update-copy-status"),
+  article => Array.from(article.children, part => part.textContent).join("\n\n"),
+  "Текст скопирован", "Текст выделен для копирования");

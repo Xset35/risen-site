@@ -123,6 +123,10 @@ h2{font-size:clamp(37px,3.65vw,60px);line-height:1.04}
 .patch-notes::before{background:linear-gradient(100deg,#120c10f5 10%,#120c10e3 68%,#120c10b8)}
 .patch-notes>div{padding:clamp(20px,2.2vw,34px)}
 .patch-notes h3{margin:8px 0 0;letter-spacing:-.025em;text-wrap:balance}
+.patch-notes p{margin:14px 0 0;max-width:65ch;color:var(--ink);font-size:16px;line-height:1.55}
+.update-actions{margin-top:18px;display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.update-actions small{color:var(--muted)}
+.news-notes p+p{margin-top:8px}
 .patch-notes dl{margin:20px 0 0;display:grid;gap:14px}
 .patch-notes dt{margin:0 0 4px;color:var(--ink);font-weight:700;overflow-wrap:anywhere}
 .patch-notes dd{margin:0;color:#eee9ed;font-size:16px;line-height:1.55}
