@@ -8,9 +8,9 @@
   <link rel="icon" href="assets/RisenLauncher.ico">
   <link rel="preload" as="image" href="assets/blood-moon.jpg">
   <link rel="preload" href="assets/type/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/type/type.css?v=d36f317a88"><link rel="stylesheet" href="site.css?v=3e5640f121">
-  <script src="catalog.js?v=38c8339bf3" defer></script><script src="site.js?v=e61f2e23c3" defer></script>
-  <script src="navigation.js?v=fb30d531c5" defer></script>
+  <link rel="stylesheet" href="assets/type/type.css?v=d36f317a88"><link rel="stylesheet" href="site.css?v=abf0bfe02f">
+  <script src="catalog.js?v=38c8339bf3" defer></script><script src="site.js?v=1c43e744c8" defer></script>
+  <script src="navigation.js?v=1978f87462" defer></script>
 </head>
 <body class="home">
   <a class="skip" href="#main">Перейти к содержимому</a>
@@ -30,7 +30,7 @@
     <a class="brand" href="#main" aria-label="RISEN, на главную"><img src="assets/brand.png" width="478" height="181" alt="RISEN Team"><span class="brand-divider" aria-hidden="true"></span><img class="game-brand" src="assets/7days-logo.png" width="445" height="199" alt="7 Days to Die"></a>
     <nav id="navigation" aria-label="Главное меню">
       <a href="#top" aria-current="page">Главная</a>
-      <a href="server.html">О сервере</a><a href="#mods">Модификации</a><a href="#start">Как начать</a><a href="#news">Обновления</a><a href="#faq">FAQ</a>
+      <a href="server.html">О сервере</a><a href="#mods">Модификации</a><a href="#start">Как начать</a><a href="#news">Обновления</a><a href="#faq" aria-label="Часто задаваемые вопросы">FAQ</a>
     </nav>
     <a class="header-action" href="#community">Сообщество <svg aria-hidden="true"><use href="#i-external"/></svg></a>
     <button class="menu-icon" id="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -75,13 +75,17 @@
       <div class="news-grid"><article class="news-feature">
         <div class="news-copy">
             <!-- news-slot -->
-            <time datetime="2026-12-05">5 декабря 2026</time>
-            <h3>StashNet 0.1.29 — автокрафт партиями</h3>
-            <p>Исправили зависание больших заказов. В ячейке «Выход» теперь появляется целая стопка. Станция отправляет её в сетевое хранилище и сама берёт материалы на следующую партию.</p>
-            <details class="news-detail"><summary>Подробнее</summary>
-            <p>Заказ на 1000 булыжников при достаточном запасе ресурсов проходит за 16 партий — 15 по 64 и последняя на 40. Окно станции можно держать открытым до конца крафта.</p>
-            <p>Если сетевые диски заполнены, готовая стопка остаётся на станции. Когда освободится место, станция продолжит выгрузку.</p>
-            </details>
+            <div>
+              <time datetime="2026-12-05">5 декабря 2026</time>
+              <h3>StashNet 0.1.29 — автокрафт партиями</h3>
+            </div>
+            <div>
+              <p>Исправили зависание больших заказов. В ячейке «Выход» теперь появляется целая стопка. Станция отправляет её в сетевое хранилище и сама берёт материалы на следующую партию.</p>
+              <details class="news-detail"><summary>Подробнее</summary>
+              <p>Заказ на 1000 булыжников при достаточном запасе ресурсов проходит за 16 партий — 15 по 64 и последняя на 40. Окно станции можно держать открытым до конца крафта.</p>
+              <p>Если сетевые диски заполнены, готовая стопка остаётся на станции. Когда освободится место, станция продолжит выгрузку.</p>
+              </details>
+            </div>
             <!-- /news-slot -->
         </div>
         <img class="news-illustration" src="assets/news/stashnet-batch-crafting.jpg?v=8c967e2bf9" alt="Игровой верстак, лоток с готовой стопкой булыжников и стрелка к сетевому хранилищу." loading="lazy" decoding="async">
@@ -112,8 +116,8 @@
       </div></div>
     </section>
     <section id="faq" class="help-band"><div class="wrap help-grid">
-      <div class="help-intro">
-        <h2>Частые<br><em>вопросы.</em></h2>
+      <div class="help-intro"><div class="help-intro-content">
+        <h2>Часто задаваемые<br><em>вопросы.</em></h2>
         <div class="faq-contact">
           <div class="faq-contact-copy">
             <h3>Остались<br>вопросы?</h3>
@@ -121,7 +125,7 @@
           </div>
           <img src="assets/faq-radio.jpg" width="400" height="298" alt="" loading="lazy" decoding="async">
         </div>
-      </div>
+      </div></div>
       <div class="questions">
         <details><summary>Почему кнопка «Играть» неактивна?</summary><p>Дождись завершения проверки сборки. Кнопка станет доступна, когда все моды установлены и лаунчер получит подтверждение, что сервер онлайн.</p></details>
         <details><summary>Нужно ли устанавливать моды вручную?</summary><p>Лаунчер сам скачивает клиентскую сборку. Укажи папку игры и запусти установку из главного окна.</p></details>

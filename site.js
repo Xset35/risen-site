@@ -23,6 +23,18 @@ function icon(id) {
   svg.append(use);
   return svg;
 }
+// Size the closed summaries from the independent left column so an answer adds space only below its button.
+const questions = document.querySelector(".questions");
+if ("ResizeObserver" in window) {
+  const intro = document.querySelector(".help-intro-content");
+  new ResizeObserver(() => {
+    const rows = questions.childElementCount;
+    const rowHeight = (intro.getBoundingClientRect().height - questions.clientTop) / rows;
+    const border = parseFloat(getComputedStyle(questions.firstElementChild).borderBottomWidth);
+    questions.style.setProperty("--faq-summary-height", (rowHeight - border) + "px");
+  }).observe(intro);
+}
+
 const releaseButtons = [...document.querySelectorAll("a[data-download]")];
 const latestDownload = releaseButtons[0].href;
 const latestPage = latestDownload.slice(0, latestDownload.lastIndexOf("/download/"));

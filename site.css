@@ -22,6 +22,9 @@ button,summary{cursor:pointer}
 button{background:none;border:none}
 p,h1,h2,h3,ol,ul{margin:0}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ff8898;outline-offset:4px}
+a[href],button,summary,select{user-select:none;-webkit-user-select:none;caret-color:transparent;-webkit-tap-highlight-color:transparent}
+html[data-pointer] :is(a[href],button,summary,select):focus{outline:none}
+html:has(summary:focus){overflow-anchor:none}
 [hidden]{display:none!important}
 ::selection{background:#9b293d;color:#fff9fa}
 .wrap{width:var(--content-width);margin-inline:auto}
@@ -119,11 +122,7 @@ h2{font-size:clamp(37px,3.65vw,60px);line-height:1.04}
 #copy-status{display:block;font-size:12px;color:#ffc0cb}#copy-status:not(:empty){margin-top:5px}
 .news-grid{display:grid;gap:clamp(22px,3vw,40px)}
 .news-feature{isolation:isolate;background:var(--framed-panel);border:1px solid transparent;border-radius:14px;overflow:hidden}
-.news-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-areas:"date lead" "title lead" "title more";align-items:start;column-gap:clamp(24px,4vw,60px);padding:clamp(22px,3.2vw,48px)}
-.news-copy>time{grid-area:date}
-.news-copy>h3{grid-area:title}
-.news-copy>p{grid-area:lead}
-.news-copy>.news-detail{grid-area:more}
+.news-copy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:start;column-gap:clamp(24px,4vw,60px);padding:clamp(22px,3.2vw,48px)}
 .news-illustration{
   width:100%;height:auto;mix-blend-mode:lighten;
   mask-image:linear-gradient(to bottom,transparent,#000 8%,#000 92%,transparent),linear-gradient(to right,transparent,#000 3%,#000 97%,transparent);
@@ -166,11 +165,8 @@ summary::-webkit-details-marker{display:none}
 .questions p{max-width:66ch;padding:0 28px 19px 0}
 @media (width > 740px){
   .help-grid{align-items:stretch}
-  .help-intro{padding-block:1px}
-  .questions{display:grid}
-  .questions>details{display:grid;grid-template-rows:1fr auto}
-  .questions>details::details-content{overflow:hidden}
-  .questions>details>summary{align-content:center}
+  .help-intro-content{padding-block:1px}
+  .questions>details>summary{display:flex;align-items:center;min-height:var(--faq-summary-height,60px)}
   .help-intro h2{padding-block:12px 13px}
   .faq-contact{max-width:none;margin-top:0;padding-block:6px}
 }
@@ -198,8 +194,9 @@ dialog h2{font-size:clamp(32px,3.6vw,49px)}
 input,select{display:block;background:#121116;border:1px solid #625362;border-radius:4px;padding:10px 12px;width:100%;min-width:0;font-size:15px}
 .filter input,.filter select{margin-top:5px}
 .results{margin:14px 32px;color:var(--muted);font-size:13px}
+#catalog-dialog{margin:6dvh auto auto}
 #catalog-dialog[open]{display:flex;flex-direction:column;overflow:hidden}
-.catalog-items{overflow:auto;overscroll-behavior:contain;padding:0 32px 18px;min-height:0}
+.catalog-items{overflow:auto;overflow-anchor:none;overscroll-behavior:contain;padding:0 32px 18px;min-height:0}
 .catalog-topics{margin:14px 0 20px;padding-left:14px;border-left:2px solid #703346}.catalog-topics summary{font-size:14px;padding-block:11px}.catalog-topics details:last-child{border-bottom:none}
 .catalog-items small,.eyebrow{color:var(--red)}
 .catalog-items p{margin:7px 0 12px;overflow-wrap:anywhere}
@@ -304,12 +301,12 @@ h2{font-weight:700;letter-spacing:-.026em}.card-title{letter-spacing:-.02em}.fil
     details[open]::details-content{block-size:auto}
   }
   @keyframes dialog-enter{
-    from{opacity:0;transform:translateY(10px) scale(.98)}
+    from{opacity:0;transform:translateY(-8px) scale(.98)}
     to{opacity:1;transform:none}
   }
   @keyframes backdrop-enter{from{opacity:0}to{opacity:1}}
   dialog{
-    opacity:0;transform:translateY(6px) scale(.99);
+    opacity:0;transform-origin:top center;transform:translateY(-4px) scale(.99);
     transition:opacity 180ms ease,transform 180ms ease,display 180ms allow-discrete,overlay 180ms allow-discrete;
   }
   dialog[open]{opacity:1;transform:none;animation:dialog-enter 260ms var(--ease-ui)}

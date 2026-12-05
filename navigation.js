@@ -1,4 +1,13 @@
 "use strict";
+document.addEventListener("pointerdown", () => {
+  document.documentElement.setAttribute("data-pointer", "");
+}, true);
+document.addEventListener("keydown", event => {
+  if (["Tab", "Enter", " ", "Escape", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) {
+    document.documentElement.removeAttribute("data-pointer");
+  }
+}, true);
+
 const menu = document.getElementById("navigation");
 const menuToggle = document.getElementById("menu-toggle");
 function toggleMenu(open) {
