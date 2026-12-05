@@ -10,6 +10,8 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:18px;scrollbar-gutter:stable}
+html[data-pointer]{caret-color:transparent}
+input:read-write,textarea:read-write,[contenteditable]:read-write{caret-color:auto}
 body{
   margin:0;
   background:#0e0e10 linear-gradient(115deg,#111113,#0e0e10 55%,#101012);

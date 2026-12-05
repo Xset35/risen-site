@@ -44,8 +44,10 @@ const homepage = new URL('../index.html', import.meta.url);
 const original = readFileSync(homepage, 'utf8');
 const html = original.replaceAll('\r\n', '\n');
 const slots = /^([ \t]*)<!-- news-slot -->\n([\s\S]*?)^\1<!-- \/news-slot -->/gm;
-const entries = Array.from(html.matchAll(slots), ([, indent, content]) => {
-  const markup = content.trimEnd().split('\n').map(line => line.slice(indent.length)).join('\n');
+const entries = Array.from(html.matchAll(slots), ([, , content]) => {
+  // Store every story without the two layout columns used only in the featured slot.
+  const markup = content.trim().split('\n').map(line => line.trimStart()).join('\n')
+    .replace(/^<div>\n([\s\S]*?)\n<\/div>\n<div>\n([\s\S]*)\n<\/div>$/, '$1\n$2');
   const stamp = markup.match(/<time datetime="(\d{4}-\d{2}-\d{2})">/);
   if (!stamp) throw new Error('У записи в разделе обновлений отсутствует дата.');
   return { date: stamp[1], markup };
@@ -59,8 +61,15 @@ else entries.unshift(entry);
 const latest = entries.sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
 let index = 0;
 let updated = html.replace(slots, (_, indent) => {
-  const lines = ['<!-- news-slot -->', ...latest[index++].markup.split('\n'), '<!-- /news-slot -->'];
-  return lines.map(line => indent + line).join('\n');
+  let lines = latest[index].markup.split('\n');
+  if (index === 0) {
+    const firstParagraph = lines.findIndex(line => line.startsWith('<p>'));
+    if (firstParagraph < 0) throw new Error('У главной новости отсутствует текст.');
+    const column = group => ['<div>', ...group.map(line => '  ' + line), '</div>'];
+    lines = [...column(lines.slice(0, firstParagraph)), ...column(lines.slice(firstParagraph))];
+  }
+  index++;
+  return ['<!-- news-slot -->', ...lines, '<!-- /news-slot -->'].map(line => indent + line).join('\n');
 });
 if (latest[0] === entry && (previous !== 0 || story.illustration !== undefined)) {
   const image = illustrationTag(story.illustration);

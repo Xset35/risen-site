@@ -2,6 +2,11 @@
 document.addEventListener("pointerdown", () => {
   document.documentElement.setAttribute("data-pointer", "");
 }, true);
+document.addEventListener("click", event => {
+  if (event.detail !== 1 || event.target.isContentEditable || event.target.closest("input, textarea")) return;
+  const selection = window.getSelection();
+  if (selection?.rangeCount && selection.isCollapsed) selection.removeAllRanges();
+});
 document.addEventListener("keydown", event => {
   if (["Tab", "Enter", " ", "Escape", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) {
     document.documentElement.removeAttribute("data-pointer");
