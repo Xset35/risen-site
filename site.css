@@ -9,10 +9,10 @@
   --mono:Consolas,'Courier New',monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:18px}
+html{scroll-behavior:smooth;scroll-padding-top:18px;scrollbar-gutter:stable}
 body{
   margin:0;
-  background:var(--surface) linear-gradient(115deg,#1d1b1e,var(--surface) 55%,#1c1b1f);
+  background:#0e0e10 linear-gradient(115deg,#111113,#0e0e10 55%,#101012);
   color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;
 }
 img{display:block;max-width:100%}
@@ -145,7 +145,7 @@ h2{font-size:clamp(37px,3.65vw,60px);line-height:1.04}
 .help-band{background:var(--panel);border-block:1px solid var(--line)}
 .help-grid{display:grid;grid-template-columns:.8fr 1.4fr;gap:30px;padding-block:clamp(43px,5vw,80px)}
 
-.faq-contact{display:grid;grid-template-columns:36% 12% 1fr;align-items:center;max-width:470px;margin-top:clamp(18px,2vw,30px);padding-block:6px;border-block:1px solid #58434f}
+.faq-contact{display:grid;grid-template-columns:36% 12% 1fr;align-items:center;max-width:470px;margin-top:clamp(18px,2vw,30px);padding-block:7px}
 .faq-contact-copy{grid-area:1/1/2/3;z-index:1}
 .faq-contact h3{font:700 clamp(20px,2.1vw,32px)/1.12 var(--display);letter-spacing:-.025em}
 .faq-contact a{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:7px;color:var(--red);font-size:clamp(14px,1.3vw,20px);font-weight:700}
@@ -166,13 +166,13 @@ summary::-webkit-details-marker{display:none}
 .questions p{max-width:66ch;padding:0 28px 19px 0}
 @media (width > 740px){
   .help-grid{align-items:stretch}
-  .help-intro{border-block:1px solid #58434f;border-bottom-color:#42353d}
+  .help-intro{padding-block:1px}
   .questions{display:grid}
   .questions>details{display:grid;grid-template-rows:1fr auto}
   .questions>details::details-content{overflow:hidden}
   .questions>details>summary{align-content:center}
-  .help-intro h2{padding-block:12px;border-bottom:1px solid #42353d}
-  .faq-contact{max-width:none;margin-top:0;border-block:0}
+  .help-intro h2{padding-block:12px 13px}
+  .faq-contact{max-width:none;margin-top:0;padding-block:6px}
 }
 footer{background:var(--surface);color:var(--ink)}
 .bug-report{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 36px;padding-block:clamp(28px,4vw,54px);border-bottom:1px solid var(--line)}
@@ -303,15 +303,19 @@ h2{font-weight:700;letter-spacing:-.026em}.card-title{letter-spacing:-.02em}.fil
     }
     details[open]::details-content{block-size:auto}
   }
-  dialog{
-    opacity:0;translate:0 5px;
-    transition:opacity 170ms ease,translate 190ms var(--ease-ui),display 190ms allow-discrete,overlay 190ms allow-discrete;
+  @keyframes dialog-enter{
+    from{opacity:0;transform:translateY(10px) scale(.98)}
+    to{opacity:1;transform:none}
   }
-  dialog[open]{opacity:1;translate:0 0}
+  @keyframes backdrop-enter{from{opacity:0}to{opacity:1}}
+  dialog{
+    opacity:0;transform:translateY(6px) scale(.99);
+    transition:opacity 180ms ease,transform 180ms ease,display 180ms allow-discrete,overlay 180ms allow-discrete;
+  }
+  dialog[open]{opacity:1;transform:none;animation:dialog-enter 260ms var(--ease-ui)}
   dialog:not([open]){pointer-events:none}
-  dialog::backdrop{opacity:0;transition:opacity 170ms ease,display 190ms allow-discrete,overlay 190ms allow-discrete}
-  dialog[open]::backdrop{opacity:1}
-  @starting-style{dialog[open]{opacity:0;translate:0 5px}dialog[open]::backdrop{opacity:0}}
+  dialog::backdrop{opacity:0;transition:opacity 180ms ease,display 180ms allow-discrete,overlay 180ms allow-discrete}
+  dialog[open]::backdrop{opacity:1;animation:backdrop-enter 230ms ease-out}
 }
 @media(max-width:900px) and (prefers-reduced-motion:no-preference){
   .bar nav{opacity:0;translate:0 -4px;transition:opacity 160ms ease,translate 180ms var(--ease-ui),display 180ms allow-discrete}
