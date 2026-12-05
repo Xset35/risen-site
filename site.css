@@ -136,6 +136,14 @@ h2{font-size:clamp(37px,3.65vw,60px);line-height:1.04}
 .help-band{background:#151116;border-block:1px solid var(--line)}
 .help-grid{display:grid;grid-template-columns:.8fr 1.4fr;gap:30px;padding-block:clamp(43px,5vw,80px)}
 
+.faq-contact{display:grid;grid-template-columns:36% 12% 1fr;align-items:center;max-width:470px;margin-top:clamp(18px,2vw,30px);padding-block:6px;border-block:1px solid #58434f}
+.faq-contact-copy{grid-area:1/1/2/3;z-index:1}
+.faq-contact h3{font:700 clamp(20px,2.1vw,32px)/1.12 var(--display);letter-spacing:-.025em}
+.faq-contact a{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:7px;color:var(--red);font-size:clamp(14px,1.3vw,20px);font-weight:700}
+.faq-contact a:hover,.faq-contact a:focus-visible{color:#ffabb7;text-decoration:underline;text-underline-offset:4px}
+.faq-contact a svg{width:1em;height:1em}
+.faq-contact img{grid-area:1/2/2/4;width:100%;height:auto;mix-blend-mode:lighten;pointer-events:none}
+
 .questions,.catalog-items{border-top:1px solid #58434f}
 .questions details,.catalog-items details{border-bottom:1px solid #42353d}
 summary{list-style:none}
