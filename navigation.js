@@ -14,3 +14,17 @@ document.addEventListener("keydown", event => {
     menuToggle.focus();
   }
 });
+
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const sections = document.querySelectorAll(
+    "main > section:not(.world-layout), .world-cover, .world-aside, .rule-group, .bug-report, .footer-main"
+  );
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("section-arrive");
+      observer.unobserve(entry.target);
+    }
+  });
+  sections.forEach(section => observer.observe(section));
+}

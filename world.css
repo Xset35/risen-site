@@ -11,12 +11,14 @@
 .rule-tools .text-button{margin-top:8px}
 .rule-result{margin-top:13px;color:var(--muted);font:13px/1.45 var(--mono)}
 .world-groups{align-self:start;display:grid;gap:8px}
-.rule-group{border:1px solid transparent;border-radius:10px;padding-inline:16px}.rule-group[open]{border-color:#814251}
-.rule-group summary{display:flex;gap:16px;align-items:center;font:600 clamp(20px,1.7vw,27px)/1.3 var(--sans);letter-spacing:-.028em;padding:18px 4px}
+.rule-group{background:var(--framed-panel);border:1px solid transparent;border-radius:10px;padding-inline:16px}.rule-group[open]{border-color:#814251}
+.rule-group summary{position:relative;display:flex;gap:16px;align-items:center;font:600 clamp(20px,1.7vw,27px)/1.3 var(--sans);letter-spacing:-.028em;padding:18px 4px}
 .rule-group summary span{flex:1}
 .rule-group summary small{color:var(--muted);font:13px var(--mono)}
-.rule-group summary::after{content:'+';display:grid;place-items:center;width:29px;height:29px;flex:none;border-radius:50%;border:1px solid #664b58;color:var(--red);font:22px/1 var(--sans)}
-.rule-group[open] summary::after{content:'−';background:var(--panel);color:var(--ink);border-color:#a0556b}
+.rule-group summary::after{content:'';box-sizing:border-box;width:29px;height:29px;flex:none;border-radius:50%;border:1px solid #664b58;background:linear-gradient(var(--red),var(--red)) center / 12px 2px no-repeat}
+.rule-group[open]>summary::after{border-color:#a0556b}
+.rule-group summary::before{content:'';position:absolute;right:12.5px;top:50%;width:12px;height:2px;background:var(--red);transform:translateY(-50%) rotate(90deg)}
+.rule-group[open]>summary::before{transform:translateY(-50%) rotate(0deg)}
 .rule-group dl{margin:0 0 22px}
 .rule-group dl>div{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;padding:10px 14px;font-size:14px;line-height:1.45}
 .rule-group dl>div:nth-child(odd){background:#241b23}
@@ -29,6 +31,7 @@
   .world-layout{grid-template-columns:1fr;gap:22px}
   .world-aside{position:static}
   .rule-group summary{font-size:23px;padding:15px 1px}
+  .rule-group summary::before{right:9.5px}
 }
 @media(max-width:480px){
   .rule-group dl>div{grid-template-columns:1fr;gap:2px;padding:10px}
