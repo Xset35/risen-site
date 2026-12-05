@@ -1,4 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 if (process.argv.length !== 3) throw new Error('Использование: node _tools/add-news.mjs новость.json');
 const story = JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, ''));
@@ -18,6 +19,23 @@ const body = [
   heading, ...paragraphs.map(text => '<p>' + escape(text) + '</p>')
 ].join('\n');
 
+function illustrationTag(illustration) {
+  const { file, alt } = illustration ?? {};
+  if (!hasText(file) || !/^[\p{L}\p{N}_-][\p{L}\p{N} ._-]*\.(?:png|jpe?g|webp)$/iu.test(file) || !hasText(alt)) {
+    throw new Error('Для главной новости нужны illustration.file (имя изображения в assets/news) и illustration.alt (описание).');
+  }
+  const path = 'assets/news/' + encodeURIComponent(file);
+  const bytes = readFileSync(new URL('../' + path, import.meta.url));
+  const extension = file.split('.').at(-1).toLowerCase();
+  const valid = extension === 'png' ? bytes.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))
+    : extension === 'webp' ? bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP'
+    : bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255;
+  if (!valid) throw new Error('Содержимое файла не соответствует формату изображения: ' + file);
+  const version = createHash('sha256').update(bytes).digest('hex').slice(0, 10);
+  return '<img class="news-illustration" src="' + path + '?v=' + version + '" alt="' +
+    escape(alt).replaceAll('"', '&quot;') + '" loading="lazy" decoding="async">';
+}
+
 const homepage = new URL('../index.html', import.meta.url);
 const original = readFileSync(homepage, 'utf8');
 const html = original.replaceAll('\r\n', '\n');
@@ -36,8 +54,14 @@ if (previous >= 0) entries[previous] = entry;
 else entries.unshift(entry);
 const latest = entries.sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
 let index = 0;
-const updated = html.replace(slots, (_, indent) => {
+let updated = html.replace(slots, (_, indent) => {
   const lines = ['<!-- news-slot -->', ...latest[index++].markup.split('\n'), '<!-- /news-slot -->'];
   return lines.map(line => indent + line).join('\n');
 });
+if (latest[0] === entry && (previous !== 0 || story.illustration !== undefined)) {
+  const image = illustrationTag(story.illustration);
+  const tag = /<img class="news-illustration" [^>]+>/g;
+  if (Array.from(updated.matchAll(tag)).length !== 1) throw new Error('Не найдена единственная иллюстрация главной новости.');
+  updated = updated.replace(tag, () => image);
+}
 writeFileSync(homepage, original.includes('\r\n') ? updated.replaceAll('\n', '\r\n') : updated);
