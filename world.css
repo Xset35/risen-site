@@ -21,7 +21,7 @@
 .rule-group[open]>summary::before{transform:translateY(-50%) rotate(0deg)}
 .rule-group dl{margin:0 0 22px}
 .rule-group dl>div{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:18px;padding:10px 14px;font-size:14px;line-height:1.45}
-.rule-group dl>div:nth-child(odd){background:#241b23}
+.rule-group dl>div:not([hidden])~div:not([hidden]){border-top:1px solid #482d37}
 .rule-group dt,.rule-group dd{overflow-wrap:anywhere}
 .rule-group dd{margin:0;font-weight:600}
 @media(max-width:740px){
