@@ -152,6 +152,16 @@ summary::-webkit-details-marker{display:none}
 .questions summary::after,.catalog-items summary::after{content:'+';position:absolute;right:2px;top:50%;transform:translateY(-50%);font:24px/1 var(--sans);color:var(--red)}
 .questions details[open]>summary::after,.catalog-items details[open]>summary::after{content:'−'}
 .questions p{max-width:66ch;padding:0 28px 19px 0}
+@media (width > 740px){
+  .help-grid{grid-template-rows:auto auto;row-gap:0}
+  .help-intro,.questions{display:grid;grid-template-rows:subgrid;grid-row:1 / 3}
+  .help-intro{grid-column:1;border-top:1px solid #58434f}
+  .questions{grid-column:2}
+  .help-intro h2{align-content:center;padding-block:12px;border-bottom:1px solid #42353d}
+  .faq-contact{max-width:none;margin-top:0;border-top:0;border-bottom-color:#42353d}
+  .faq-more{display:grid}
+  .questions details:not([open]){align-content:center}
+}
 footer{background:#0a090c;color:var(--ink)}
 .bug-report{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 36px;padding-block:clamp(28px,4vw,54px);border-bottom:1px solid var(--line)}
 .bug-report>div{flex:1 1 36rem}
