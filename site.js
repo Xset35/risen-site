@@ -36,28 +36,11 @@ if ("ResizeObserver" in window) {
 }
 
 const releaseButtons = [...document.querySelectorAll("a[data-download]")];
-const latestDownload = releaseButtons[0].href;
-const latestPage = latestDownload.slice(0, latestDownload.lastIndexOf("/download/"));
-const releaseApi = "https://api.github.com/repos/Xset35/RISEN-Launcher/releases/latest";
-const releaseRefreshMs = 5 * 60 * 1000;
+const playerDownload = new URL(releaseButtons[0].href);
+const releaseInfoUrl = new URL("latest.json", playerDownload);
+const releaseRefreshMs = 60 * 1000;
 let lastReleaseCheck = -Infinity;
 let checkingRelease = false;
-
-function displayRelease(info, url = latestDownload, label = "Скачать лаунчер") {
-  byId("file-info").textContent = info;
-  for (const link of releaseButtons) {
-    link.href = url;
-    link.lastChild.textContent = label;
-    if (url === "downloads/RisenLauncher.exe") link.download = "RisenLauncher.exe";
-    else link.removeAttribute("download");
-  }
-}
-
-function versionLabel(tag) {
-  const version = tag.replace(/^(?:launcher[-_])?v?\.?(?=\d)/i, "")
-    .replace(/^(\d+\.\d+\.\d+)\.0$/, "$1");
-  return /^\d/.test(version) ? "v" + version : version;
-}
 
 async function refreshRelease() {
   const now = performance.now();
@@ -67,29 +50,21 @@ async function refreshRelease() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 7000);
   try {
-    const response = await fetch(releaseApi, {
+    const response = await fetch(releaseInfoUrl, {
       cache: "no-cache", credentials: "omit", signal: controller.signal
     });
-    if (!response.ok) throw new Error("Release metadata unavailable");
-    const release = await response.json();
-    if (typeof release.tag_name !== "string" || !release.tag_name || !Array.isArray(release.assets)) {
-      throw new Error("Invalid release metadata");
-    }
-    const asset = release.assets.find(file => file.name === "RisenLauncher.exe" && file.state === "uploaded");
-    const version = versionLabel(release.tag_name);
-    if (asset) {
-      const size = (asset.size / 1048576).toLocaleString("ru-RU", {maximumFractionDigits: 1});
-      displayRelease(version + " · " + size + " МБ");
-    } else {
-      displayRelease(version + " · файл лаунчера пока не прикреплён", latestPage, "Открыть релиз");
-    }
+    if (!response.ok) return;
+    const {version, size} = await response.json();
+    if (typeof version !== "string" || !/^\d+\.\d+\.\d+$/.test(version) ||
+        !Number.isSafeInteger(size) || size <= 0) return;
+
+    const url = new URL(playerDownload);
+    url.searchParams.set("v", version);
+    for (const link of releaseButtons) link.href = url.href;
+    const megabytes = (size / 1048576).toLocaleString("ru-RU", {maximumFractionDigits: 1});
+    byId("file-info").textContent = "v" + version + " · " + megabytes + " МБ";
   } catch {
-    const localPreview = location.protocol === "file:" || ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname);
-    if (localPreview) {
-      displayRelease("Локальная копия · " + versionLabel(data.release.version) + " · " + data.release.size + " МБ", "downloads/RisenLauncher.exe");
-    } else {
-      displayRelease("Последний релиз на GitHub");
-    }
+    // The permanent download link also works without the version label.
   } finally {
     clearTimeout(timeout);
     checkingRelease = false;
