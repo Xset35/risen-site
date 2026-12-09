@@ -50,6 +50,8 @@ async function refreshRelease() {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 7000);
   try {
+    // Pages can cache the manifest for ten minutes. Share one fresh URL per refresh interval.
+    releaseInfoUrl.searchParams.set("t", String(Math.floor(Date.now() / releaseRefreshMs)));
     const response = await fetch(releaseInfoUrl, {
       cache: "no-cache", credentials: "omit", signal: controller.signal
     });
