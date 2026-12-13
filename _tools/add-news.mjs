@@ -13,7 +13,7 @@ const day = new Date(date + 'T00:00:00Z');
 if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date) throw new Error('Некорректная дата.');
 const dateLabel = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(day);
 const escape = text => text.trim().replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-const heading = '<h3>' + escape(title) + '</h3>';
+const heading = '<h3>' + escape(title).replace(/\s+/g, ' ') + '</h3>';
 const articleParagraphs = paragraphs.map(text => '<p>' + escape(text) + '</p>');
 const preview = summary ?? paragraphs[0];
 const extra = summary ? articleParagraphs : articleParagraphs.slice(1);
@@ -26,7 +26,7 @@ const body = [
 function illustrationTag(illustration) {
   const { file, alt } = illustration ?? {};
   if (!hasText(file) || !/^[\p{L}\p{N}_-][\p{L}\p{N} ._-]*\.(?:png|jpe?g|webp)$/iu.test(file) || !hasText(alt)) {
-    throw new Error('Для главной новости нужны illustration.file (имя изображения в assets/news) и illustration.alt (описание).');
+    throw new Error('Для новой записи нужны illustration.file (имя изображения в assets/news) и illustration.alt (описание).');
   }
   const path = 'assets/news/' + encodeURIComponent(file);
   const bytes = readFileSync(new URL('../' + path, import.meta.url));
@@ -43,38 +43,40 @@ function illustrationTag(illustration) {
 const homepage = new URL('../index.html', import.meta.url);
 const original = readFileSync(homepage, 'utf8');
 const html = original.replaceAll('\r\n', '\n');
-const slots = /^([ \t]*)<!-- news-slot -->\n([\s\S]*?)^\1<!-- \/news-slot -->/gm;
-const entries = Array.from(html.matchAll(slots), ([, , content]) => {
-  // Store every story without the two layout columns used only in the featured slot.
-  const markup = content.trim().split('\n').map(line => line.trimStart()).join('\n')
-    .replace(/^<div>\n([\s\S]*?)\n<\/div>\n<div>\n([\s\S]*)\n<\/div>$/, '$1\n$2');
+const limit = 100;
+const archive = /<!-- news-archive -->([\s\S]*?)<!-- \/news-archive -->/;
+const block = html.match(archive);
+if (!block) throw new Error('В index.html отсутствует архив обновлений.');
+
+const article = /<article class="news-feature"(?: hidden)?>([\s\S]*?)<\/article>/g;
+if (block[1].replace(article, '').trim()) throw new Error('Проверьте разметку архива обновлений.');
+const entries = Array.from(block[1].matchAll(article), ([, markup]) => {
   const stamp = markup.match(/<time datetime="(\d{4}-\d{2}-\d{2})">/);
-  if (!stamp) throw new Error('У записи в разделе обновлений отсутствует дата.');
-  return { date: stamp[1], markup };
+  const titleTag = markup.match(/<h3>.*?<\/h3>/);
+  const image = markup.match(/<img class="news-illustration" [^>]+>/);
+  if (!stamp || !titleTag || !image) throw new Error('У записи в архиве отсутствует дата, заголовок или иллюстрация.');
+  return { date: stamp[1], heading: titleTag[0], image: image[0], markup };
 });
-const limit = 3;
-if (entries.length !== limit) throw new Error('В разделе обновлений должно быть три места для новостей.');
-const previous = entries.findIndex(entry => entry.date === date && entry.markup.split('\n').includes(heading));
-const entry = { date, markup: body };
+
+const previous = entries.findIndex(entry => entry.date === date && entry.heading === heading);
+const image = previous >= 0 && story.illustration === undefined
+  ? entries[previous].image
+  : illustrationTag(story.illustration);
+const markup = [
+  '', '          <div class="news-copy">',
+  ...body.split('\n').map(line => '            ' + line),
+  '          </div>', '          ' + image, '        '
+].join('\n');
+
+const entry = { date, heading, image, markup };
 if (previous >= 0) entries[previous] = entry;
 else entries.unshift(entry);
+
+// Stable sorting puts new stories first on the same day and keeps edits in place.
 const latest = entries.sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
-let index = 0;
-let updated = html.replace(slots, (_, indent) => {
-  let lines = latest[index].markup.split('\n');
-  if (index === 0) {
-    const firstParagraph = lines.findIndex(line => line.startsWith('<p>'));
-    if (firstParagraph < 0) throw new Error('У главной новости отсутствует текст.');
-    const column = group => ['<div>', ...group.map(line => '  ' + line), '</div>'];
-    lines = [...column(lines.slice(0, firstParagraph)), ...column(lines.slice(firstParagraph))];
-  }
-  index++;
-  return ['<!-- news-slot -->', ...lines, '<!-- /news-slot -->'].map(line => indent + line).join('\n');
-});
-if (latest[0] === entry && (previous !== 0 || story.illustration !== undefined)) {
-  const image = illustrationTag(story.illustration);
-  const tag = /<img class="news-illustration" [^>]+>/g;
-  if (Array.from(updated.matchAll(tag)).length !== 1) throw new Error('Не найдена единственная иллюстрация главной новости.');
-  updated = updated.replace(tag, () => image);
-}
+const articles = latest.map(({ markup }, index) =>
+  '        <article class="news-feature"' + (index ? ' hidden' : '') + '>' + markup + '</article>');
+const updated = html.replace(archive, () => [
+  '<!-- news-archive -->', ...articles, '        <!-- /news-archive -->'
+].join('\n'));
 writeFileSync(homepage, original.includes('\r\n') ? updated.replaceAll('\n', '\r\n') : updated);

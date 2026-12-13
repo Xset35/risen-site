@@ -23,6 +23,82 @@ function icon(id) {
   svg.append(use);
   return svg;
 }
+function setupNews() {
+  const list = document.querySelector("#news .news-list");
+  const stories = [...document.querySelectorAll("#news .news-feature")];
+  if (!list || !stories.length) return;
+
+  let selected = 0;
+  const tabs = stories.map((story, index) => {
+    const tab = el("button", "news-tab");
+    tab.type = "button";
+    tab.id = "news-tab-" + index;
+    story.id = "news-story-" + index;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", story.id);
+    tab.append(story.querySelector("time").cloneNode(true), story.querySelector("h3").textContent);
+    story.setAttribute("role", "tabpanel");
+    story.setAttribute("aria-labelledby", tab.id);
+    story.tabIndex = 0;
+    tab.addEventListener("click", () => selectStory(index));
+    return tab;
+  });
+
+  function setActive(index, active) {
+    tabs[index].setAttribute("aria-selected", String(active));
+    tabs[index].tabIndex = active ? 0 : -1;
+    stories[index].hidden = !active;
+  }
+
+  // A taller cover or a longer title can resize the rows after a click.
+  function revealTab() {
+    const tab = tabs[selected];
+    const bottom = tab.offsetTop + tab.offsetHeight;
+    if (tab.offsetTop < list.scrollTop) list.scrollTop = tab.offsetTop;
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
+  }
+
+  function selectStory(index, navigating = false) {
+    if (index !== selected) {
+      setActive(selected, false);
+      const details = stories[selected].querySelector("details");
+      if (details) details.open = false;
+      selected = index;
+      setActive(selected, true);
+    }
+    revealTab();
+    if (navigating) {
+      tabs[index].focus({preventScroll: true});
+      tabs[index].scrollIntoView({block: "nearest"});
+    } else if (stories[index].getBoundingClientRect().top < 0) {
+      stories[index].scrollIntoView({block: "start"});
+    }
+  }
+
+  list.addEventListener("keydown", event => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    let index;
+    switch (event.key) {
+      case "ArrowUp": index = (selected + tabs.length - 1) % tabs.length; break;
+      case "ArrowDown": index = (selected + 1) % tabs.length; break;
+      case "Home": index = 0; break;
+      case "End": index = tabs.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    selectStory(index, true);
+  });
+  tabs.forEach((tab, index) => setActive(index, index === selected));
+  list.replaceChildren(...tabs);
+  list.hidden = false;
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      if (list.contains(document.activeElement)) revealTab();
+    }).observe(list);
+  }
+}
+setupNews();
+
 // Size the closed summaries from the independent left column so an answer adds space only below its button.
 const questions = document.querySelector(".questions");
 if ("ResizeObserver" in window) {
