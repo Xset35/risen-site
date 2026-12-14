@@ -6,7 +6,8 @@ const story = JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/
 const { date, title, summary, paragraphs } = story;
 const hasText = value => typeof value === 'string' && value.trim().length > 0;
 if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !hasText(title) ||
-    (summary !== undefined && !hasText(summary)) || !Array.isArray(paragraphs) || !paragraphs.length || !paragraphs.every(hasText)) {
+    (summary !== undefined && !hasText(summary)) || !Array.isArray(paragraphs) ||
+    !hasText(paragraphs[0]) || !paragraphs.every(p => hasText(p) || hasText(p?.heading))) {
   throw new Error('Нужны дата в формате ГГГГ-ММ-ДД, заголовок и массив абзацев.');
 }
 const day = new Date(date + 'T00:00:00Z');
@@ -14,7 +15,9 @@ if (!Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date) 
 const dateLabel = new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', timeZone: 'UTC' }).format(day);
 const escape = text => text.trim().replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const heading = '<h3>' + escape(title).replace(/\s+/g, ' ') + '</h3>';
-const articleParagraphs = paragraphs.map(text => '<p>' + escape(text) + '</p>');
+const articleParagraphs = paragraphs.map(part => typeof part === 'string'
+  ? '<p>' + escape(part) + '</p>'
+  : '<h4>' + escape(part.heading) + '</h4>');
 const preview = summary ?? paragraphs[0];
 const extra = summary ? articleParagraphs : articleParagraphs.slice(1);
 const body = [

@@ -6,7 +6,9 @@ const news = Array.from($('#news-source').content.querySelectorAll('article'), a
   return {
     title: article.querySelector('h3').textContent,
     date: article.querySelector('time').textContent,
-    paragraphs: Array.from(article.querySelectorAll('p'), p => p.textContent),
+    blocks: Array.from(article.querySelectorAll('p,h4'), node => ({
+      tag: node.localName === 'h4' ? 'h2' : 'p', text: node.textContent
+    })),
     image: photo.getAttribute('src'),
     alt: photo.alt
   };
@@ -114,7 +116,7 @@ $('#categories').onclick=e=>{const b=e.target.closest('button');if(b){category=+
 $('#filter').oninput=catalog;
 function archive(){
  const q=fold($('#findnews').value);
- $('#archivelist').innerHTML=news.map((n,i)=>fold(n.title+' '+n.date+' '+n.paragraphs.join(' ')).includes(q)?headline(i):'').join('')||empty;
+ $('#archivelist').innerHTML=news.map((n,i)=>fold(n.title+' '+n.date+' '+n.blocks.map(b=>b.text).join(' ')).includes(q)?headline(i):'').join('')||empty;
 }
 $('#findnews').oninput=archive;
 function details(isMod,id){
@@ -125,7 +127,7 @@ function details(isMod,id){
  const h=isMod?entry.category:entry.date;
  const art=isMod?modpic(entry):picture(+id);
  const links=isMod?routeOrder.filter(m=>m!==entry).sort((a,b)=>Number(b.category===entry.category)-Number(a.category===entry.category)).slice(0,3).map(m=>'<a href="#mod/'+encodeURIComponent(m.id)+'"><div class="thumb">'+modpic(m)+'</div><b>'+esc(nameOf(m))+'</b></a>').join(''):news.map((n,i)=>i).filter(i=>i!==+id).slice(0,3).map(headline).join('');
- const content=isMod?'<p>'+esc(entry.description)+'</p><ul>'+entry.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+(entry.topics?'<div class="topics"><h3>Что входит в мод</h3>'+entry.topics.map(topic).join('')+'</div>':''):entry.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('');
+ const content=isMod?'<p>'+esc(entry.description)+'</p><ul>'+entry.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+(entry.topics?'<div class="topics"><h3>Что входит в мод</h3>'+entry.topics.map(topic).join('')+'</div>':''):entry.blocks.map(({tag,text})=>'<'+tag+'>'+esc(text)+'</'+tag+'>').join('');
  $('#detail').innerHTML='<a class="back" href="#'+c+'">← '+label+'</a><div class="read"><section><div class="illustration">'+art+'</div><div class="eyebrow">'+esc(h)+'</div><h1>'+esc(entry.title)+'</h1>'+content+'</section><aside><h3>'+(isMod?'Другие моды':'Другие обновления')+'</h3>'+links+link(c,label)+'</aside></div>';
  return true;
 }
