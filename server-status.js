@@ -1,7 +1,7 @@
 (() => {
   const badge = document.getElementById("server-status");
-  const label = badge.querySelector("strong");
-  const count = badge.querySelector("small");
+  const label = badge.querySelector("span");
+  const count = badge.querySelector("b");
   // GitHub Pages cannot send UDP. QGS queries the same A2S port as the launcher.
   const url = "https://proxy.cors.dev/https://api.qgshosting.com/status/index.php/source/31.25.241.197:26900";
   let pending = false;
@@ -21,16 +21,17 @@
       const response = await fetch(url, { signal: request.signal, cache: "no-store", credentials: "omit" });
       const data = await response.json();
       if (response.status === 503 && data.status === "offline") {
-        show("offline", "Сервер офлайн");
+        show("offline", "Офлайн");
         return;
       }
       if (!response.ok || data.status !== "online" || data.address !== "31.25.241.197" ||
           Number(data.port) !== 26900 || data.game_name !== "7DTD") throw new Error("Invalid server status");
       const { online, max } = data.players ?? {};
       const validCount = Number.isSafeInteger(online) && Number.isSafeInteger(max) && online >= 0 && max > 0 && online <= max;
-      show("online", "Сервер онлайн", validCount ? `Игроки · ${online} / ${max}` : "Число игроков недоступно");
+      show("online", "Онлайн", validCount ? `${online} / ${max}` : "");
+      if (validCount) badge.dispatchEvent(new CustomEvent("server-capacity", { detail: max }));
     } catch {
-      show("unknown", "Статус недоступен");
+      show("unknown", "Нет данных");
     } finally {
       clearTimeout(timeout);
       pending = false;

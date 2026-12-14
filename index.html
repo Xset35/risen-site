@@ -1,21 +1,19 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#1b1b1e">
-  <title>RISEN — сервер 7 Days to Die</title>
-  <meta name="description" content="Сервер RISEN в 7 Days to Die. Лаунчер, модификации, условия выживания и первые шаги в игре.">
-  <link rel="icon" href="assets/RisenLauncher.ico">
-  <link rel="preload" as="image" href="assets/blood-moon.jpg">
-  <link rel="preload" href="assets/type/rubik-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/type/type.css?v=d36f317a88"><link rel="stylesheet" href="site.css?v=ecedb3ed86">
-  <script src="catalog.js?v=1d2ca2f5a3" defer></script><script src="site.js?v=c74d6bed71" defer></script>
-  <script src="navigation.js?v=6b096fe437" defer></script>
-  <script src="server-status.js?v=bc86634a73" defer></script>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b0d">
+<title>RISEN — 7 Days to Die</title>
+<meta name="description" content="Сервер RISEN в 7 Days to Die. Скачай лаунчер для Windows, посмотри настройки мира, моды и обновления сборки.">
+<link rel="icon" href="assets/RisenLauncher.ico">
+<link rel="preload" as="image" href="assets/bm-keyart.webp">
+<link rel="preload" href="assets/type/golostext-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/type/type.css?v=bb47d9f488">
+<link rel="stylesheet" href="site.css?v=da5e12247e">
+<script src="catalog.js?v=88535ec6c0" defer></script>
+<script src="site.js?v=88ae98da0a" defer></script>
+<script src="server-status.js?v=4382bacd2c" defer></script>
 </head>
-<body class="home">
-  <a class="skip" href="#main">Перейти к содержимому</a>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<body><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
 <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -26,59 +24,79 @@
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h2"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
 <symbol id="i-pc" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8m-4-4v4"/></symbol>
-</defs></svg>
-  <header class="top" id="top"><div class="wrap bar">
-    <a class="brand" href="#main" aria-label="RISEN, на главную"><img src="assets/brand.png" width="478" height="181" alt="RISEN Team"><span class="brand-divider" aria-hidden="true"></span><img class="game-brand" src="assets/7days-logo.png" width="2120" height="1040" alt="7 Days to Die"></a>
-    <nav id="navigation" aria-label="Главное меню">
-      <a href="#top" aria-current="page">Главная</a>
-      <a href="server.html">О сервере</a><a href="#mods">Модификации</a><a href="#start">Как начать</a><a href="#news">Обновления</a><a href="#faq" aria-label="Часто задаваемые вопросы">FAQ</a>
-      <a class="menu-community" href="#community">Сообщество <svg aria-hidden="true"><use href="#i-external"/></svg></a>
-    </nav>
-    <a class="header-action" href="#community">Сообщество <svg aria-hidden="true"><use href="#i-external"/></svg></a>
-    <button class="menu-icon" id="menu-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Открыть меню"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
-  </div></header>
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-art"><img src="assets/blood-moon.jpg" alt="Выживший с рюкзаком RISEN смотрит на город под Кровавой луной" width="1536" height="1024" fetchpriority="high"></div>
-      <div class="wrap hero-wrap"><div class="hero-copy">
-        <p class="hero-kicker"><span class="signal" aria-hidden="true"></span>Проект RISEN <b>/</b> PvP-сервер</p>
-        <h1 id="hero-title">Доживи<br><em>до рассвета</em></h1>
-        <p class="hero-description">Собери отряд, укрепи базу и встреть Кровавую луну на сервере сообщества RISEN.</p>
-        <div class="actions"><a class="button primary" data-download download="RisenLauncher.exe" href="https://xset35.github.io/RISEN-Modpack/RisenLauncher.exe"><svg aria-hidden="true"><use href="#i-download"/></svg>Скачать лаунчер</a><a class="underlink" href="#start">Как начать играть <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-        <div class="file-meta"><svg aria-hidden="true"><use href="#i-pc"/></svg> Windows <span>·</span> <span id="file-info">Актуальная версия</span></div>
-        <p class="download-notice"><strong>Перед скачиванием</strong><br>RISEN Launcher создан с помощью ИИ. Некоторые антивирусы могут заблокировать его при скачивании или запуске.</p>
-      </div></div>
-      <div class="server-status" id="server-status" role="status" aria-atomic="true">
-        <strong>Проверяем сервер…</strong><small></small>
-      </div>
-    </section>
-    <section class="facts" id="server" aria-label="Условия выживания на сервере"><div class="wrap facts-grid">
-      <div class="fact"><svg aria-hidden="true"><use href="#i-cross"/></svg><div><small>Режим игры</small><strong>PvP</strong></div></div>
-      <div class="fact"><svg aria-hidden="true"><use href="#i-map"/></svg><div><small>Размер карты</small><strong>10&#8239;240 × 10&#8239;240</strong></div></div>
-      <div class="fact"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><small>Игровые сутки</small><strong>90 минут</strong></div></div>
-      <div class="fact"><svg aria-hidden="true"><use href="#i-moon"/></svg><div><small>Кровавая луна</small><strong>Раз в 7 дней</strong></div></div>
-      <a class="fact-link" href="server.html">Все настройки мира <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div></section>
-    <section class="section wrap" id="mods"><div class="section-head">
-      <h2>Модификации</h2><button class="text-button" id="open-catalog">Весь каталог <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-    </div><div class="cards" id="featured"></div></section>
-    <section id="start" class="wrap start-section" aria-labelledby="start-title"><div class="start-grid">
-      <div class="start-intro"><div class="start-copy"><h2 id="start-title">Как начать<br><em>играть.</em></h2><p>Понадобятся Windows и установленная в Steam игра 7&nbsp;Days&nbsp;to&nbsp;Die.</p><a class="button primary" data-download download="RisenLauncher.exe" href="https://xset35.github.io/RISEN-Modpack/RisenLauncher.exe"><svg aria-hidden="true"><use href="#i-download"/></svg>Скачать лаунчер</a>
-        <aside class="download-notice" id="antivirus"><strong>Перед скачиванием</strong><br>RISEN Launcher создан с помощью ИИ. Некоторые антивирусы могут заблокировать его при скачивании или запуске.</aside>
-      </div></div>
-      <ol class="steps">
-        <li><div><h3>Скачай RISEN Launcher</h3><p>Сохрани файл в удобную папку и открой его.</p></div></li>
-        <li><div><h3>Подготовь сборку</h3><p>В разделе «Папка игры» укажи каталог 7 Days to Die. На главной запусти установку сборки и дождись окончания проверки.</p></div></li>
-        <li><div><h3>Заходи на сервер</h3><p>Когда сервер онлайн и сборка готова, нажми «Играть». Лаунчер запустит игру через Steam и подключит тебя.</p><div class="endpoint">
-  <div class="endpoint-text"><span>Адрес сервера</span><code id="server-address">31.25.241.197:26900</code></div>
-  <button type="button" id="copy-address" aria-label="Скопировать адрес сервера" title="Скопировать адрес сервера"><svg aria-hidden="true"><use href="#i-copy"/></svg></button>
+<symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6.5" rx="1"/><rect x="2" y="14" width="20" height="6.5" rx="1"/><path d="M5.5 7.25h1m-1 10h1"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="i-vk" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 5h4C5.4 10 7.4 12.3 9.3 13V5h3.8v4.7c2.4-.25 4.3-2.7 5-4.7H22c-.65 2.9-3.1 5.7-4.9 6.7 1.8.85 4.6 3.3 5.65 7.3h-4.2c-.9-2.6-2.8-4.6-5.45-4.85V19C5.4 19 1.5 14.3 1 5Z"/></symbol>
+<symbol id="i-dc" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M5.1 4.5q2.1-1 4.2-1.3l.55 1.25a17 17 0 0 1 4.3 0l.55-1.25q2.6.4 4.3 1.3Q23 10 23 17.45q-2.4 2-5.65 3.05L16 18.4l2.2-1.2-.5-.4q-5.7 2.7-11.4 0l-.5.4L8 18.4l-1.35 2.1Q3.4 19.45 1 17.45 1 10 5.1 4.5ZM10 12.65a2 2.35 0 1 1-4 0 2 2.35 0 1 1 4 0Zm8 0a2 2.35 0 1 1-4 0 2 2.35 0 1 1 4 0Z"/></symbol><symbol id="i-pvp" viewBox="0 0 24 24"><path d="m3 2 4.5 2.2 12 13-2.1 2.1-13-12Zm18 0-4.5 2.2L14 7m-6 6-4 4 2.5 2.5 4-4M2 15l7 7M22 15l-7 7M2 22l3-3m14 0 3 3"/></symbol>
+<symbol id="i-atlas" viewBox="0 0 24 24"><path d="m5 7-3 1.5v13L8 19l8 2.5 6-2V6l-3 1m-11 7v5m8-5v7M17 7c0 3.5-5 8-5 8S7 10.5 7 7a5 5 0 0 1 10 0Z"/><circle cx="12" cy="7" r="1.25"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></symbol>
+<symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20v-3m5 3v-8m5 8V8m5 12V3" stroke-width="2.6" stroke-linecap="square"/></symbol></defs></svg>
+<header id="top"><div class="bar inner"><a class="brand" href="#home" aria-label="На главную"><img src="assets/brand.png" alt="RISEN Team"><i></i><img src="assets/bm-7days-logo.webp" alt="7 Days to Die"></a>
+<nav id="menu"><a href="#home">Главная</a><a href="#world">О сервере</a><a href="#mods">Моды</a><a href="#start">Как начать</a><a href="#news">Обновления</a><a href="#faq">FAQ</a></nav>
+<a href="#world" class="online" id="server-status" data-state="pending" title="Статус сервера"><i></i><span>Проверка…</span><b></b><svg aria-hidden="true"><use href="#i-bars"/></svg></a><button aria-controls="menu" id="toggle" aria-expanded="false" aria-label="Меню"><svg aria-hidden="true"><use href="#i-menu"/></svg></button></div></header>
+<main id="main">
+<div id="home">
+<div id="front">
+<section class="hero">
+<div class="art"><div class="ruins"></div></div>
+<div class="copy">
+<div class="eyebrow">PvP-сервер <i>/</i> RISEN</div>
+<h1 aria-label="Доживи до рассвета"><span>Доживи до рассвета</span></h1>
+<p>Собери отряд. Укрепи базу. Переживи Кровавую луну.</p>
+<div class="actions"><button class="cta" data-install><svg aria-hidden="true"><use href="#i-download"/></svg>Скачать лаунчер</button><a href="#start">Как начать играть <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<small>RISEN Launcher для Windows</small>
+</div></section>
+<div class="facts" role="group" aria-label="Настройки мира"><a href="#world"><svg aria-hidden="true"><use href="#i-pvp"/></svg><div><small>Режим</small><b>PvP</b></div></a><a href="#world"><svg aria-hidden="true"><use href="#i-atlas"/></svg><div><small>Карта</small><b>10 240 × 10 240</b></div></a><a href="#world"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><small>Игровые сутки</small><b>90 минут</b></div></a><a href="#world"><svg aria-hidden="true"><use href="#i-moon"/></svg><div><small>Кровавая луна</small><b>Раз в 7 дней</b></div></a></div>
+<section id="mods"><div class="head inner"><h2 id="mods-title">Модификации</h2><a class="link" href="#catalog"><span id="mod-count">Все моды</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<div class="tiles"><a href="#mod/project-z" class="tile"><span class="slice scene0"></span><strong>Project Z <svg aria-hidden="true"><use href="#i-arrow"/></svg></strong></a><a href="#mod/stashnet" class="tile"><span class="slice scene1"></span><strong>StashNet <svg aria-hidden="true"><use href="#i-arrow"/></svg></strong></a><a href="#mod/BdubsVehicles" class="tile"><span class="slice scene2"></span><strong>Транспорт Bdub <svg aria-hidden="true"><use href="#i-arrow"/></svg></strong></a></div>
+</section>
 </div>
-<small id="copy-status" role="status"></small></div></li>
-      </ol>
-    </div></section>
-    <section class="section wrap" id="news"><div class="section-head"><h2>Обновления</h2></div>
-      <div class="news-grid">
-        <div class="news-list" role="tablist" aria-label="Обновления по дате" aria-orientation="vertical" hidden></div>
+<section id="start">
+<div class="desk"><img src="assets/bm-equipment.webp" alt=""><img class="launcher-screen" src="assets/bm-launcher-ui.webp" width="1120" height="680" alt="Главная страница RISEN Launcher"></div>
+<div class="inner startcontent">
+<h2>Как начать играть</h2><p>Для игры нужны Windows и 7 Days to Die в Steam.</p>
+<ol><li><b>Скачай лаунчер</b><p>Сохрани RISEN Launcher и открой его.</p></li><li><b>Установи моды</b><p>В разделе «Папка игры» укажи путь к 7 Days to Die. На главной запусти установку сборки.</p></li><li><b>Заходи на сервер</b><p>Дождись проверки файлов и нажми «Играть». Лаунчер сам подключит тебя через Steam.</p></li></ol>
+<div class="actions"><button class="cta" data-install><svg aria-hidden="true"><use href="#i-download"/></svg>Скачать лаунчер</button><div class="endpoint"><small>Адрес сервера</small><button class="ip" title="Скопировать адрес"><span>31.25.241.197:26900</span><svg aria-hidden="true"><use href="#i-copy"/></svg></button></div></div>
+</div></section>
+<section id="news"><div class="head inner"><h2 id="news-title">Обновления</h2><a class="link" href="#archive">Все обновления <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<div class="inner featured">
+<a class="lead" href="#article/0"><div><time></time><h3></h3><span class="link">Читать подробнее <svg aria-hidden="true"><use href="#i-arrow"/></svg></span></div></a>
+<div class="feed" id="feed"></div>
+</div></section>
+<section id="faq"><div class="inner faqgrid"><div class="radio"><h2>Частые вопросы</h2><div><b>Остались вопросы?</b><a href="https://vk.me/7dtd_risen" class="link">Написать в VK <svg aria-hidden="true"><use href="#i-external"/></svg></a></div></div><div id="questions">
+        <details open><summary>Почему кнопка «Играть» неактивна?</summary><p>Дождись завершения проверки сборки. Кнопка станет доступна, когда все моды установлены и лаунчер получит подтверждение, что сервер онлайн.</p></details>
+        <details><summary>Нужно ли устанавливать моды вручную?</summary><p>Лаунчер сам скачивает клиентскую сборку. Укажи папку игры и запусти установку из главного окна.</p></details>
+        <details><summary>Кто может пользоваться сундуками в привате?</summary><p>Крафт из контейнеров доступен владельцу и принятым союзникам в границах того же активного привата. Участие в группе само по себе такого доступа не даёт.</p></details>
+        <details><summary>Как поставить точку дома или попасть к другу?</summary><p>Введи <code>/sethome</code> на своей базе. Команда <code>/home</code> вернёт тебя домой. Для перемещения к другу введи <code>/tpa ник</code> и дождись его согласия. Между телепортациями домой, к игроку или на варп проходит 60 секунд.</p></details>
+        <details><summary>Где посмотреть, сколько игроков сейчас онлайн?</summary><p>Число игроков видно в шапке сайта и на главной странице лаунчера в блоке «Игровой сервер».</p></details>
+      </div></div></section>
+</div>
+<section id="world" hidden>
+<div class="vista"><div class="inner"><div class="eyebrow">RISEN <i>/</i> О сервере</div><h1>Настройки мира</h1><div class="serverip">Адрес сервера <button class="ip" title="Скопировать адрес"><span>31.25.241.197:26900</span><svg aria-hidden="true"><use href="#i-copy"/></svg></button></div></div></div>
+<div class="facts" role="group" aria-label="Настройки мира"><a href="#world"><svg aria-hidden="true"><use href="#i-pvp"/></svg><div><small>Режим</small><b>PvP</b></div></a><a href="#world"><svg aria-hidden="true"><use href="#i-atlas"/></svg><div><small>Карта</small><b>10 240 × 10 240</b></div></a><a href="#world"><svg aria-hidden="true"><use href="#i-clock"/></svg><div><small>Игровые сутки</small><b>90 минут</b></div></a><a href="#world"><svg aria-hidden="true"><use href="#i-moon"/></svg><div><small>Кровавая луна</small><b>Раз в 7 дней</b></div></a></div>
+<div class="inner browse worldbody"><aside><h3>Разделы</h3><div id="groups"></div></aside>
+<div class="content"><div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="rulesearch" type="search" aria-label="Поиск по настройкам" placeholder="Найти настройку мира"></div><div id="params"></div></div></div>
+</section>
+<section class="inner page" id="catalog" hidden><a class="back" href="#mods">← К модификациям</a>
+<div class="title"><h1>Каталог модов</h1><span id="found"></span></div>
+<div class="browse"><aside><h3>Категории</h3><div id="categories"></div></aside><div class="content"><div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="filter" placeholder="Поиск по названию или описанию" aria-label="Найти мод"></div><div id="modlist"></div></div></div>
+</section>
+<section id="archive" class="inner page" hidden><a href="#news" class="back">← К последним обновлениям</a><div class="title"><h1>Архив обновлений</h1><div class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="findnews" placeholder="Найти обновление" aria-label="Найти обновление"></div></div><div id="archivelist"></div></section>
+<article id="detail" class="inner page" hidden></article>
+</main>
+<footer id="community">
+<div class="camp"><div class="inner"><h2>Сообщество RISEN</h2><p>Найди напарников для вылазки<br>или собери отряд к Кровавой луне.</p><div class="soc"><a href="https://vk.ru/7dtd_risen"><svg aria-hidden="true"><use href="#i-vk"/></svg>ВКонтакте</a><a href="https://discord.com/invite/3B7DFuBUQ"><svg aria-hidden="true"><use href="#i-dc"/></svg>Discord</a></div></div></div>
+<section class="inner bug" id="bug-report"><div><h3>Нашли ошибку?</h3><p>Опишите, как её повторить. Если есть скриншот или видео, приложите его к сообщению.</p></div><a class="outline" href="https://vk.me/7dtd_risen">Сообщить в VK <svg aria-hidden="true"><use href="#i-external"/></svg></a></section>
+<div class="bottom"><div class="inner"><a class="brand" href="#home" aria-label="На главную"><img src="assets/brand.png" alt="RISEN Team"><i></i><img src="assets/bm-7days-logo.webp" alt="7 Days to Die"></a><small>Игровое сообщество 7 Days to Die</small><a class="up" href="#top">Наверх <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div>
+</footer>
+<div role="status" id="toast" hidden></div>
+<dialog aria-labelledby="modal-heading"><button aria-label="Закрыть" id="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button><div class="modalart"><img src="assets/brand.png" alt="RISEN"></div><div class="pad">
+<h2 id="modal-heading">Скачать RISEN Launcher</h2><small>Актуальная версия для Windows<span id="file-info"></span></small>
+<p>Сохрани копию своих модов из папки Mods перед установкой сборки RISEN.</p>
+<aside class="download-notice"><strong>Перед скачиванием</strong><br>RISEN Launcher создан с помощью ИИ. Некоторые антивирусы могут заблокировать его при скачивании или запуске.</aside>
+<div class="actions"><a class="cta" data-download href="https://xset35.github.io/RISEN-Modpack/RisenLauncher.exe"><svg aria-hidden="true"><use href="#i-download"/></svg> Скачать для Windows</a><button id="cancel">Отмена</button></div>
+</div></dialog>
+<template id="news-source">
         <!-- news-archive -->
         <article class="news-feature">
           <div class="news-copy">
@@ -406,39 +424,238 @@
           <img class="news-illustration" src="assets/claimrepairlcb.jpg?v=43b8d6efd9" alt="Укрепления базы и блок ремонта территории." loading="lazy" decoding="async">
         </article>
         <!-- /news-archive -->
-      </div>
-    </section>
-    <section id="faq" class="help-band"><div class="wrap help-grid">
-      <div class="help-intro"><div class="help-intro-content">
-        <h2>Часто задаваемые<br><em>вопросы.</em></h2>
-        <div class="faq-contact">
-          <div class="faq-contact-copy">
-            <h3>Остались<br>вопросы?</h3>
-            <a href="https://vk.me/7dtd_risen" target="_blank" rel="noopener noreferrer">Написать в VK <svg aria-hidden="true"><use href="#i-external"/></svg></a>
-          </div>
-          <img src="assets/faq-radio.jpg" width="400" height="298" alt="" loading="lazy" decoding="async">
-        </div>
-      </div></div>
-      <div class="questions">
-        <details><summary>Почему кнопка «Играть» неактивна?</summary><p>Дождись завершения проверки сборки. Кнопка станет доступна, когда все моды установлены и лаунчер получит подтверждение, что сервер онлайн.</p></details>
-        <details><summary>Нужно ли устанавливать моды вручную?</summary><p>Лаунчер сам скачивает клиентскую сборку. Укажи папку игры и запусти установку из главного окна.</p></details>
-        <details><summary>Кто может пользоваться сундуками в привате?</summary><p>Крафт из контейнеров доступен владельцу и принятым союзникам в границах того же активного привата. Участие в группе само по себе такого доступа не даёт.</p></details>
-        <details><summary>Как поставить точку дома или попасть к другу?</summary><p>Введи <code>/sethome</code> на своей базе. Команда <code>/home</code> вернёт тебя домой. Для перемещения к другу введи <code>/tpa ник</code> и дождись его согласия. Между телепортациями домой, к игроку или на варп проходит 60 секунд.</p></details>
-        <details><summary>Где посмотреть, сколько игроков сейчас онлайн?</summary><p>Открой главную страницу лаунчера. В карточке «Игровой сервер» отображается число игроков. Круговая стрелка обновляет сведения.</p></details>
-      </div></div></section>
-  </main>
-  <footer id="community">
-    <section class="wrap bug-report" id="bug-report" aria-labelledby="bug-report-title">
-      <div>
-        <h2 id="bug-report-title">Нашли ошибку?</h2>
-        <p>Напишите сообществу RISEN во ВКонтакте. Расскажите, где возникла ошибка и как её повторить. Если есть скриншот или видео, приложите их к сообщению.</p>
-      </div>
-      <a class="button primary" href="https://vk.me/7dtd_risen" target="_blank" rel="noopener noreferrer">Сообщить об ошибке в VK <svg aria-hidden="true"><use href="#i-external"/></svg></a>
-    </section>
-    <div class="wrap footer-main">
-    <div class="footer-about"><a href="#main" aria-label="На главную"><img src="assets/brand.png" width="478" height="181" alt="RISEN Team" loading="lazy"></a><p>Игровое сообщество<br>7 Days to Die</p></div>
-    <div class="footer-links"><a href="https://vk.ru/7dtd_risen" target="_blank" rel="noopener noreferrer">ВКонтакте <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="https://discord.com/invite/3B7DFuBUQ" target="_blank" rel="noopener noreferrer">Discord <svg aria-hidden="true"><use href="#i-external"/></svg></a><a href="#main">Наверх ↑</a></div>
-  </div></footer>
-  <dialog id="catalog-dialog" aria-labelledby="catalog-title"><div class="dialog-head"><div><h2 id="catalog-title">Каталог модов</h2></div><button class="close" data-close aria-label="Закрыть">×</button></div><div class="filter"><label>Поиск<input id="search" type="search" placeholder="Название или описание"></label><label>Категория<select id="category"><option value="">Все категории</option></select></label></div><p class="results" id="results" role="status"></p><div id="catalog-items" class="catalog-items"></div></dialog>
-<dialog id="mod-dialog" aria-labelledby="mod-title"><button class="close float-close" data-close aria-label="Закрыть">×</button><img id="mod-photo" alt=""><div class="mod-body"><div id="mod-category" class="eyebrow"></div><h2 id="mod-title"></h2><p id="mod-description"></p><ul id="mod-tips"></ul></div></dialog>
+</template>
+<template id="world-source">
+      <details class="rule-group">
+        <summary><span>Мир и игроки</span><small aria-hidden="true">8</small></summary>
+        <dl>
+          <div><dt>Режим игры</dt><dd>PvP, урон по союзникам отключён</dd></div>
+          <div><dt>Размер карты</dt><dd>10 240 × 10 240</dd></div>
+          <div><dt>Мест на сервере</dt><dd>20</dd></div>
+          <div><dt>Совместная игра между платформами</dt><dd>выключена</dd></div>
+          <div><dt>Радиус распределения опыта группы</dt><dd>200 м</dd></div>
+          <div><dt>Динамическая сетка мира</dt><dd>включена</dd></div>
+          <div><dt>Лимит зомби вне орды Кровавой луны</dt><dd>64</dd></div>
+          <div><dt>Максимум животных</dt><dd>50</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group" id="land-claim">
+        <summary><span>Приват</span><small aria-hidden="true">8</small></summary>
+        <dl>
+          <div><dt>Блоков притязания на игрока</dt><dd>1</dd></div>
+          <div><dt>Размер привата</dt><dd>41 × 41 блок</dd></div>
+          <div><dt>Минимальное расстояние между блоками притязания</dt><dd>20 блоков, кроме союзников</dd></div>
+          <div><dt>Срок действия привата после выхода владельца</dt><dd>30 реальных дней</dd></div>
+          <div><dt>Ослабление защиты со временем</dt><dd>Полная защита до истечения срока</dd></div>
+          <div><dt>Когда владелец онлайн</dt><dd>Посторонние игроки не могут повредить блоки</dd></div>
+          <div><dt>Когда владелец офлайн</dt><dd>Посторонние игроки не могут повредить блоки</dd></div>
+          <div><dt>Переход к офлайн-защите</dt><dd>Сразу после выхода (0 минут)</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Персонаж</span><small aria-hidden="true">33</small></summary>
+        <dl>
+          <div><dt>Урон в дальнем бою</dt><dd>65%</dd></div>
+          <div><dt>Урон в ближнем бою</dt><dd>65%</dd></div>
+          <div><dt>Урон по блокам</dt><dd>100%</dd></div>
+          <div><dt>Урон поверхностям</dt><dd>100%</dd></div>
+          <div><dt>Множитель при попадании в голову</dt><dd>100%</dd></div>
+          <div><dt>Входящий урон по игроку</dt><dd>200%</dd></div>
+          <div><dt>Скорость ходьбы</dt><dd>100%</dd></div>
+          <div><dt>Скорость бега</dt><dd>100%</dd></div>
+          <div><dt>Скорость пригнувшись</dt><dd>100%</dd></div>
+          <div><dt>Скорость бега в приседе</dt><dd>100%</dd></div>
+          <div><dt>Сила прыжка</dt><dd>100%</dd></div>
+          <div><dt>Восстановление выносливости</dt><dd>100%</dd></div>
+          <div><dt>Расход выносливости</dt><dd>100%</dd></div>
+          <div><dt>Коэффициент опыта</dt><dd>75%</dd></div>
+          <div><dt>Показывать опыт</dt><dd>Всё</dd></div>
+          <div><dt>Бонус за показатель уровня</dt><dd>Да</dd></div>
+          <div><dt>Скорость получения очков навыков</dt><dd>1</dd></div>
+          <div><dt>Число очков навыка</dt><dd>1</dd></div>
+          <div><dt>Усиление нового игрока</dt><dd>Да</dd></div>
+          <div><dt>Штраф смерти</dt><dd>Только опыт</dd></div>
+          <div><dt>Потеря при смерти</dt><dd>Нет</dd></div>
+          <div><dt>Число теряемых предметов</dt><dd>1-3</dd></div>
+          <div><dt>Износ при смерти</dt><dd>Нет</dd></div>
+          <div><dt>Величина износа при смерти</dt><dd>10%</dd></div>
+          <div><dt>Потери при смерти</dt><dd>Нет</dd></div>
+          <div><dt>Потери при выходе</dt><dd>Нет</dd></div>
+          <div><dt>Множитель голода</dt><dd>100%</dd></div>
+          <div><dt>Множитель жажды</dt><dd>100%</dd></div>
+          <div><dt>Шанс инфекции</dt><dd>100%</dd></div>
+          <div><dt>Скорость развития инфекции</dt><dd>100%</dd></div>
+          <div><dt>Множитель размера стопки</dt><dd>500%</dd></div>
+          <div><dt>Ячейки перегрузки</dt><dd>По умолчанию</dd></div>
+          <div><dt>Возврат за банку</dt><dd>50%</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Зомби и животные</span><small aria-hidden="true">26</small></summary>
+        <dl>
+          <div><dt>Появление врагов</dt><dd>Да</dd></div>
+          <div><dt>Макс. уровень врагов</dt><dd>Элитные</dd></div>
+          <div><dt>Плотность врагов в день</dt><dd>По умолчанию</dd></div>
+          <div><dt>Возрождение врагов днем</dt><dd>По умолчанию</dd></div>
+          <div><dt>Плотность животных в день</dt><dd>По умолчанию</dd></div>
+          <div><dt>Возрождение животных в день</dt><dd>По умолчанию</dd></div>
+          <div><dt>Плотность врагов ночью</dt><dd>По умолчанию</dd></div>
+          <div><dt>Возрождение врагов ночью</dt><dd>По умолчанию</dd></div>
+          <div><dt>Плотность животных ночью</dt><dd>По умолчанию</dd></div>
+          <div><dt>Возрождение животных ночью</dt><dd>По умолчанию</dd></div>
+          <div><dt>Урон от врагов</dt><dd>100%</dd></div>
+          <div><dt>Урон по существам</dt><dd>100%</dd></div>
+          <div><dt>Урон по блоку от врагов</dt><dd>100%</dd></div>
+          <div><dt>Урон по блоку во время кровавой луны</dt><dd>100%</dd></div>
+          <div><dt>Режим попаданий в голову</dt><dd>Нет</dd></div>
+          <div><dt>Шкалы здоровья существ</dt><dd>Нет</dd></div>
+          <div><dt>Показывать урон по существам</dt><dd>Нет</dd></div>
+          <div><dt>Дневная скорость зомби</dt><dd>Ходьба</dd></div>
+          <div><dt>Ночная скорость зомби</dt><dd>Спринт</dd></div>
+          <div><dt>Скорость диких зомби</dt><dd>Спринт</dd></div>
+          <div><dt>Скорость зомби во время КЛ</dt><dd>Спринт</dd></div>
+          <div><dt>Чувствительность безумных зомби</dt><dd>Отключено</dd></div>
+          <div><dt>Режим запаха ИИ</dt><dd>Кошмар</dd></div>
+          <div><dt>Ярость у зомби</dt><dd>15%</dd></div>
+          <div><dt>Навык копания у зомби</dt><dd>Да</dd></div>
+          <div><dt>Зомби едят животных</dt><dd>Да</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Время и события</span><small aria-hidden="true">23</small></summary>
+        <dl>
+          <div><dt>Глобальный этап игры</dt><dd>По умолчанию</dd></div>
+          <div><dt>Этап игры биома</dt><dd>По умолчанию</dd></div>
+          <div><dt>Прогресс в биоме</dt><dd>Да</dd></div>
+          <div><dt>Воздействие температуры</dt><dd>Да</dd></div>
+          <div><dt>Макс. уровень технологии</dt><dd>Техн. 3</dd></div>
+          <div><dt>Рабочие станции в пустошах</dt><dd>Нет</dd></div>
+          <div><dt>Частота кровавой луны</dt><dd>Дней: 7</dd></div>
+          <div><dt>Диапазон кровавой луны</dt><dd>Дней: 0</dd></div>
+          <div><dt>Орда Кровавой луны с модом</dt><dd>До 32 на одиночку, до 64 на группу. Общий предел орды — 128</dd></div>
+          <div><dt>Предупреждение о кровавой луне</dt><dd>Утро</dd></div>
+          <div><dt>Сброс груза с самолета</dt><dd>Дней: 3</dd></div>
+          <div><dt>Вариативность воздушных сбросов</dt><dd>Нет</dd></div>
+          <div><dt>Частота бурь</dt><dd>100%</dd></div>
+          <div><dt>Предупреждение о бурях</dt><dd>Да</dd></div>
+          <div><dt>Чувствительность карты активности</dt><dd>По умолчанию</dd></div>
+          <div><dt>24-часовой цикл</dt><dd>90 мин</dd></div>
+          <div><dt>Длительность светлого времени дня</dt><dd>18 ч</dd></div>
+          <div><dt>Метка сброса груза</dt><dd>Да</dd></div>
+          <div><dt>Разрешить карту</dt><dd>Да</dd></div>
+          <div><dt>Разрешить компас</dt><dd>Да</dd></div>
+          <div><dt>Разрешить экранные маркеры</dt><dd>Да</dd></div>
+          <div><dt>Показать информацию о местоположении</dt><dd>Да</dd></div>
+          <div><dt>Показывать день и время</dt><dd>Да</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Добыча и ресурсы</span><small aria-hidden="true">25</small></summary>
+        <dl>
+          <div><dt>Макс. качество добычи</dt><dd>По умолчанию</dd></div>
+          <div><dt>Глобальная эффективность поиска добычи</dt><dd>По умолчанию</dd></div>
+          <div><dt>Эффективность поиска добычи в биоме</dt><dd>По умолчанию</dd></div>
+          <div><dt>Эффективность поиска добычи в важных объектах</dt><dd>По умолчанию</dd></div>
+          <div><dt>Дней до повторного появления добычи</dt><dd>7</dd></div>
+          <div><dt>Таймер добычи</dt><dd>100%</dd></div>
+          <div><dt>Частота появления добычи</dt><dd>100%</dd></div>
+          <div><dt>Количество добычи</dt><dd>100%</dd></div>
+          <div><dt>Количество еды</dt><dd>100%</dd></div>
+          <div><dt>Количество напитков</dt><dd>100%</dd></div>
+          <div><dt>Количество медикаментов</dt><dd>100%</dd></div>
+          <div><dt>Количество боеприпасов</dt><dd>100%</dd></div>
+          <div><dt>Количество ресурсов</dt><dd>100%</dd></div>
+          <div><dt>Количество брони</dt><dd>100%</dd></div>
+          <div><dt>Количество оружия ближнего боя</dt><dd>100%</dd></div>
+          <div><dt>Количество оружия дальнего боя</dt><dd>100%</dd></div>
+          <div><dt>Количество валюты</dt><dd>100%</dd></div>
+          <div><dt>Количество журналов</dt><dd>100%</dd></div>
+          <div><dt>Изобилие книг</dt><dd>100%</dd></div>
+          <div><dt>Шанс карты сокровищ</dt><dd>100%</dd></div>
+          <div><dt>Выработка руды</dt><dd>100%</dd></div>
+          <div><dt>Урожайность</dt><dd>100%</dd></div>
+          <div><dt>Выход семян</dt><dd>100%</dd></div>
+          <div><dt>Выработка ресурсов</dt><dd>100%</dd></div>
+          <div><dt>Рост урожая</dt><dd>100%</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Изготовление</span><small aria-hidden="true">23</small></summary>
+        <dl>
+          <div><dt>Прогрессия при изготовлении</dt><dd>Да</dd></div>
+          <div><dt>Макс. уровень изготовленного</dt><dd>По умолчанию</dd></div>
+          <div><dt>Очки развития от журналов</dt><dd>1</dd></div>
+          <div><dt>Создание из рюкзака</dt><dd>Да</dd></div>
+          <div><dt>Создание на рабочих станциях</dt><dd>Да</dd></div>
+          <div><dt>Тип плавки</dt><dd>Плавка</dd></div>
+          <div><dt>Таймер изготовления</dt><dd>100%</dd></div>
+          <div><dt>Стоимость изготовления</dt><dd>100%</dd></div>
+          <div><dt>Выработка при изготовлении</dt><dd>100%</dd></div>
+          <div><dt>Выработка при разборке</dt><dd>100%</dd></div>
+          <div><dt>Время работы коллектора росы</dt><dd>100%</dd></div>
+          <div><dt>Выработка коллектора росы</dt><dd>100%</dd></div>
+          <div><dt>Ввод в коллектор росы</dt><dd>100%</dd></div>
+          <div><dt>Срок работы пасеки</dt><dd>100%</dd></div>
+          <div><dt>Выработка пасеки</dt><dd>100%</dd></div>
+          <div><dt>Ввод в пасеку</dt><dd>100%</dd></div>
+          <div><dt>Время курятника</dt><dd>100%</dd></div>
+          <div><dt>Выработка курятника</dt><dd>100%</dd></div>
+          <div><dt>Вложения в курятник</dt><dd>100%</dd></div>
+          <div><dt>Событие «Куриный стресс»</dt><dd>Случайный выбор</dd></div>
+          <div><dt>Износ предметов</dt><dd>По умолчанию</dd></div>
+          <div><dt>Способ починки</dt><dd>Оба</dd></div>
+          <div><dt>Износ при починке</dt><dd>Нет</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Торговцы</span><small aria-hidden="true">14</small></summary>
+        <dl>
+          <div><dt>Торговля включена</dt><dd>Да</dd></div>
+          <div><dt>Торговые автоматы включены</dt><dd>Да</dd></div>
+          <div><dt>Время торговли</dt><dd>По умолчанию</dd></div>
+          <div><dt>Защита торговцев</dt><dd>Да</dd></div>
+          <div><dt>Диалоговое окно торговли</dt><dd>Да</dd></div>
+          <div><dt>Глобальный этап торговли</dt><dd>По умолчанию</dd></div>
+          <div><dt>Макс. качество у торговцев</dt><dd>По умолчанию</dd></div>
+          <div><dt>Количество предметов у торговцев</dt><dd>Очень высок.</dd></div>
+          <div><dt>Количество предметов у торговых автоматов</dt><dd>Очень высок.</dd></div>
+          <div><dt>Сброс торговцев</dt><dd>Дней: 7</dd></div>
+          <div><dt>Сброс торговых автоматов</dt><dd>По умолчанию</dd></div>
+          <div><dt>Цена продажи</dt><dd>100%</dd></div>
+          <div><dt>Цена покупки</dt><dd>100%</dd></div>
+          <div><dt>Предел покупки торговцами</dt><dd>3</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Задания</span><small aria-hidden="true">10</small></summary>
+        <dl>
+          <div><dt>Испытания</dt><dd>Да</dd></div>
+          <div><dt>Задания</dt><dd>Да</dd></div>
+          <div><dt>Начальные испытания</dt><dd>Да</dd></div>
+          <div><dt>Начальное задание</dt><dd>Да</dd></div>
+          <div><dt>Торговые маршруты</dt><dd>Да</dd></div>
+          <div><dt>Задания с закопанными припасами</dt><dd>Да</dd></div>
+          <div><dt>Задания с важными объектами</dt><dd>Да</dd></div>
+          <div><dt>Заданий на уровень</dt><dd>10</dd></div>
+          <div><dt>Заданий в день</dt><dd>10</dd></div>
+          <div><dt>Начальные очки навыков</dt><dd>4</dd></div>
+        </dl>
+      </details>
+      <details class="rule-group">
+        <summary><span>Транспорт и прочее</span><small aria-hidden="true">11</small></summary>
+        <dl>
+          <div><dt>Расход топлива в транспорте</dt><dd>75%</dd></div>
+          <div><dt>Урон по существам от транспорта</dt><dd>125%</dd></div>
+          <div><dt>Урон по блоку от транспорта</dt><dd>75%</dd></div>
+          <div><dt>Урон от столкновений</dt><dd>75%</dd></div>
+          <div><dt>Выход электроэнергии</dt><dd>100%</dd></div>
+          <div><dt>Празднование убийства</dt><dd>Нет</dd></div>
+          <div><dt>Большие головы</dt><dd>Нет</dd></div>
+          <div><dt>Мелкие зомби</dt><dd>Нет</dd></div>
+          <div><dt>Гравитация</dt><dd>100%</dd></div>
+          <div><dt>Дурашливые звуки</dt><dd>Нет</dd></div>
+          <div><dt>Черно-белые цвета</dt><dd>Нет</dd></div>
+        </dl>
+      </details>
+</template>
 </body></html>

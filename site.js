@@ -1,115 +1,191 @@
-"use strict";
-
-const byId = id => document.getElementById(id);
-const data = window.risenCatalog;
-const mods = data.mods;
-const picks = [
-  {id:"project-z", title:"Project Z", category:"Выживание", description:"Особые заражённые, контракты и новые механики выживания.", tips:["Ищи контрактные предметы. Прочитанный контракт появится в журнале заданий.","У боссов и мини-боссов свои атаки и эффекты. Подбирай снаряжение под противника."]},
-  {id:"stashnet", title:"Сеть хранения", category:"Предметы и крафт", description:"Храни запасы на дисках и открывай сеть базы через терминал."},
-  {id:"BdubsVehicles", title:"Транспорт Bdub", category:"Транспорт", description:"Собери мотоцикл или внедорожник для вылазок за пределы базы."}
-];
-function el(tag, className, value) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (value !== undefined) node.textContent = value;
-  return node;
+'use strict';
+const $=selector=>document.querySelector(selector);
+// The editor updates the archive inside the template. It stays inert until a story is shown.
+const news = Array.from($('#news-source').content.querySelectorAll('article'), article => {
+  const photo = article.querySelector('img');
+  return {
+    title: article.querySelector('h3').textContent,
+    date: article.querySelector('time').textContent,
+    paragraphs: Array.from(article.querySelectorAll('p'), p => p.textContent),
+    image: photo.getAttribute('src'),
+    alt: photo.alt
+  };
+});
+const groups = Array.from($('#world-source').content.querySelectorAll('.rule-group'), section => ({
+  id: section.id,
+  title: section.querySelector('summary span').textContent,
+  rows: Array.from(section.querySelectorAll('dl > div'), row => ({
+    key: row.querySelector('dt').textContent,
+    value: row.querySelector('dd').textContent
+  }))
+}));
+const {mods}=window.risenCatalog;
+const noun = new Intl.PluralRules('ru').select(mods.length);
+$('#mod-count').textContent = 'Все ' + mods.length + ' ' + ({one:'мод',few:'мода',many:'модов'})[noun];
+const picks=['project-z','stashnet','BdubsVehicles'];
+const routeOrder=[...picks.map(id=>mods.find(m=>m.id===id)).filter(Boolean),...mods.filter(m=>!picks.includes(m.id))];
+const fold=x=>x.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const icon=n=>'<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const arrow=icon('arrow');
+const link=(key,title)=>'<a class="link" href="#'+key+'">'+title+' '+arrow+'</a>';
+const topic=t=>'<details><summary>'+esc(t.title)+'</summary><p>'+esc(t.description)+'</p>'+t.tips.map(v=>'<p>'+esc(v)+'</p>').join('')+'</details>';
+const nameOf=m=>m.id==='stashnet'?'StashNet':m.title;
+const image=(src,alt='')=>'<img alt="'+esc(alt)+'" src="'+esc(src)+'" decoding="async">';
+const covers = new Map([
+ ['assets/news/no-drift-stashnet.webp','story scene0'],
+ ['assets/news/quest-wheel.webp','story scene1'],
+ ['assets/news/backpacks-192.webp','story scene2'],
+ ['assets/news/blood-moon-hordes.webp','tower'],
+ ['assets/stashnet.jpg','scene1']
+]);
+function picture(n){
+  const story = news[n];
+  const cover = covers.get(story.image.split('?')[0]);
+  return cover ? '<div class="slice '+cover+'"></div>' : image(story.image,story.alt);
 }
-function icon(id) {
-  const ns = "http://www.w3.org/2000/svg";
-  const svg = document.createElementNS(ns,"svg");
-  const use = document.createElementNS(ns,"use");
-  use.setAttribute("href","#i-"+id);
-  svg.setAttribute("aria-hidden","true");
-  svg.append(use);
-  return svg;
+function modpic(m){
+ const i=picks.indexOf(m.id);
+ return i>=0?'<div class="slice scene'+i+'"></div>':image(m.image);
 }
-function setupNews() {
-  const list = document.querySelector("#news .news-list");
-  const stories = [...document.querySelectorAll("#news .news-feature")];
-  if (!list || !stories.length) return;
-
-  let selected = 0;
-  const tabs = stories.map((story, index) => {
-    const tab = el("button", "news-tab");
-    tab.type = "button";
-    tab.id = "news-tab-" + index;
-    story.id = "news-story-" + index;
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", story.id);
-    tab.append(story.querySelector("time").cloneNode(true), story.querySelector("h3").textContent);
-    story.setAttribute("role", "tabpanel");
-    story.setAttribute("aria-labelledby", tab.id);
-    story.tabIndex = 0;
-    tab.addEventListener("click", () => selectStory(index));
-    return tab;
-  });
-
-  function setActive(index, active) {
-    tabs[index].setAttribute("aria-selected", String(active));
-    tabs[index].tabIndex = active ? 0 : -1;
-    stories[index].hidden = !active;
-  }
-
-  // A taller cover or a longer title can resize the rows after a click.
-  function revealTab() {
-    const tab = tabs[selected];
-    const bottom = tab.offsetTop + tab.offsetHeight;
-    if (tab.offsetTop < list.scrollTop) list.scrollTop = tab.offsetTop;
-    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
-  }
-
-  function selectStory(index, navigating = false) {
-    if (index !== selected) {
-      setActive(selected, false);
-      const details = stories[selected].querySelector("details");
-      if (details) details.open = false;
-      selected = index;
-      setActive(selected, true);
-    }
-    revealTab();
-    if (navigating) {
-      tabs[index].focus({preventScroll: true});
-      tabs[index].scrollIntoView({block: "nearest"});
-    } else if (stories[index].getBoundingClientRect().top < 0) {
-      stories[index].scrollIntoView({block: "start"});
-    }
-  }
-
-  list.addEventListener("keydown", event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    let index;
-    switch (event.key) {
-      case "ArrowUp": index = (selected + tabs.length - 1) % tabs.length; break;
-      case "ArrowDown": index = (selected + 1) % tabs.length; break;
-      case "Home": index = 0; break;
-      case "End": index = tabs.length - 1; break;
-      default: return;
-    }
-    event.preventDefault();
-    selectStory(index, true);
-  });
-  tabs.forEach((tab, index) => setActive(index, index === selected));
-  list.replaceChildren(...tabs);
-  list.hidden = false;
-  if ("ResizeObserver" in window) {
-    new ResizeObserver(() => {
-      if (list.contains(document.activeElement)) revealTab();
-    }).observe(list);
-  }
+function headline(i){
+ const n=news[i];
+ return '<a class="headline" href="#article/'+i+'"><div class="thumb">'+picture(i)+'</div><div><time>'+esc(n.date)+'</time><b>'+esc(n.title).replace(' и музыка в /shop',' и музыка в /shop')+'</b></div>'+arrow+'</a>';
 }
-setupNews();
+const lead = $('.lead');
+lead.insertAdjacentHTML('afterbegin',picture(0));
+lead.querySelector('time').textContent = news[0].date;
+lead.querySelector('h3').textContent = news[0].title;
+// Keep the three illustrated stories on the launch page. New releases take priority.
+const featured = news[0].image.split('?')[0] === 'assets/news/no-drift-stashnet.webp'
+ ? news.flatMap((n,i) => i && covers.has(n.image.split('?')[0]) ? [i] : [])
+ : news.slice(1).map((_,i) => i+1);
+$('#feed').innerHTML=featured.slice(0,3).map(headline).join('');
 
-// Size the closed summaries from the independent left column so an answer adds space only below its button.
-const questions = document.querySelector(".questions");
-if ("ResizeObserver" in window) {
-  const intro = document.querySelector(".help-intro-content");
-  new ResizeObserver(() => {
-    const rows = questions.childElementCount;
-    const rowHeight = (intro.getBoundingClientRect().height - questions.clientTop) / rows;
-    const border = parseFloat(getComputedStyle(questions.firstElementChild).borderBottomWidth);
-    questions.style.setProperty("--faq-summary-height", (rowHeight - border) + "px");
-  }).observe(intro);
+function accordion(s){
+ s.addEventListener('toggle',()=>{if(s.open) for(const node of s.parentNode.querySelectorAll('details'))if(s!==node)node.open=false});
 }
+document.querySelectorAll('#questions details').forEach(accordion);
+const empty='<p class="empty">Совпадений нет. Попробуй другой запрос.</p>';
+const side=(t,n,k,active)=>'<button class="side'+(active?' selected':'')+'" data-index="'+k+'">'+esc(t)+' <small>'+n+'</small></button>';
+let group=0;
+function useSelect(id,labels,value,fn){
+ const buttons=$('#'+id);
+ let picker=$('#'+id+'Select');
+ if(!picker){
+   picker=document.createElement('select');picker.id=id+'Select';picker.className='pickGroup';
+   picker.setAttribute('aria-label',id==='groups'?'Раздел настроек':'Категория модов');
+   buttons.before(picker);
+ }
+ picker.innerHTML=labels.map((label,i)=>'<option value="'+i+'">'+esc(label)+'</option>').join('');
+ picker.value=String(value);
+ picker.onchange=()=>fn(Number(picker.value));
+}
+function world(){
+ const q=fold($('#rulesearch').value);
+ const show=groups.map(g=>g.rows.filter(r=>q.split(/\s+/).every(w=>fold(g.title+' '+r.key+' '+r.value).includes(w))));
+ $('#groups').innerHTML=groups.map((g,i)=>side(g.title,show[i].length,i,!q&&group===i)).join('');
+ useSelect('groups',groups.map(g=>g.title+'  ·  '+g.rows.length),group,i=>{group=i;$('#rulesearch').value='';world()});
+ $('#params').innerHTML=groups.map((g,i)=>!show[i].length||(!q&&group!==i)?'':'<section><h3>'+esc(g.title)+'</h3><dl>'+show[i].map(r=>'<div><dt>'+esc(r.key)+'</dt><dd>'+esc(r.value)+'</dd></div>').join('')+'</dl></section>').join('')||empty;
+}
+const capacity = groups[0].rows.find(r => r.key === 'Мест на сервере');
+$('#server-status').addEventListener('server-capacity', event => {
+  if (capacity && capacity.value !== String(event.detail)) {
+    capacity.value = String(event.detail);
+    if (!$('#world').hidden) world();
+  }
+});
+$('#rulesearch').oninput=world;
+$('#groups').onclick=e=>{const b=e.target.closest('button');if(b){group=+b.dataset.index;$('#rulesearch').value='';world();}};
+let category=0;
+const categories=['Все моды',...new Set(mods.flatMap(m=>[m.category,...(m.topics||[]).map(t=>t.category)]).sort((a,b)=>a.localeCompare(b,'ru')))];
+const tagged=(m,i)=>!i||m.category===categories[i]||m.topics?.some(t=>t.category===categories[i]);
+function catalog(){
+ const q=fold($('#filter').value);
+ const matches=m=>fold([m.title,m.category,m.description,m.id].join(' ')).includes(q);
+ const base=routeOrder.filter(m=>matches(m)||m.topics?.some(matches));
+ const list=base.filter(m=>tagged(m,category));
+ $('#categories').innerHTML=categories.map((t,i)=>side(t,base.filter(m=>tagged(m,i)).length,i,category===i)).join('');
+ useSelect('categories',categories,category,i=>{category=i;catalog()});
+ $('#found').textContent=list.length+' из '+mods.length;
+ $('#modlist').innerHTML=list.map(m=>'<a class="modrow" href="#mod/'+encodeURIComponent(m.id)+'"><div class="thumb">'+modpic(m)+'</div><div><small>'+esc(m.category)+'</small><b>'+esc(nameOf(m))+'</b></div>'+arrow+'</a>').join('')||empty;
+}
+$('#categories').onclick=e=>{const b=e.target.closest('button');if(b){category=+b.dataset.index;catalog()}};
+$('#filter').oninput=catalog;
+function archive(){
+ const q=fold($('#findnews').value);
+ $('#archivelist').innerHTML=news.map((n,i)=>fold(n.title+' '+n.date+' '+n.paragraphs.join(' ')).includes(q)?headline(i):'').join('')||empty;
+}
+$('#findnews').oninput=archive;
+function details(isMod,id){
+ const entry=isMod?mods.find(m=>m.id===id):news[Number(id)];
+ if(!entry)return false;
+ const c=isMod?'catalog':'archive';
+ const label=isMod?'Каталог модов':'Все обновления';
+ const h=isMod?entry.category:entry.date;
+ const art=isMod?modpic(entry):picture(+id);
+ const links=isMod?routeOrder.filter(m=>m!==entry).sort((a,b)=>Number(b.category===entry.category)-Number(a.category===entry.category)).slice(0,3).map(m=>'<a href="#mod/'+encodeURIComponent(m.id)+'"><div class="thumb">'+modpic(m)+'</div><b>'+esc(nameOf(m))+'</b></a>').join(''):news.map((n,i)=>i).filter(i=>i!==+id).slice(0,3).map(headline).join('');
+ const content=isMod?'<p>'+esc(entry.description)+'</p><ul>'+entry.tips.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+(entry.topics?'<div class="topics"><h3>Что входит в мод</h3>'+entry.topics.map(topic).join('')+'</div>':''):entry.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('');
+ $('#detail').innerHTML='<a class="back" href="#'+c+'">← '+label+'</a><div class="read"><section><div class="illustration">'+art+'</div><div class="eyebrow">'+esc(h)+'</div><h1>'+esc(entry.title)+'</h1>'+content+'</section><aside><h3>'+(isMod?'Другие моды':'Другие обновления')+'</h3>'+links+link(c,label)+'</aside></div>';
+ return true;
+}
+const dialog = $('dialog');
+const blockIds=['home','world','catalog','archive','detail'];
+function route(){
+ let [key,id]=location.hash.slice(1).split('/');
+ if(!key||key==='top'||key==='main') key='home';
+ if(key==='server') key='world';
+ if(key==='open-catalog'||key==='catalog-dialog') key='catalog';
+ if(key==='server-address'||key==='copy-address') key='start';
+ if(key==='featured') key='mods';
+ if(key==='antivirus') {
+   key='start';
+   if(!dialog.open) dialog.showModal();
+ } else if(dialog.open) dialog.close();
+ if(id){try{id=decodeURIComponent(id)}catch{id=''}}
+ const isMod=key==='mod';
+ let panel=blockIds.includes(key)?key:'home';
+ if((isMod||key==='article')&&details(isMod,id))panel='detail';
+ if(panel==='catalog')catalog();
+ if(panel==='world'){
+   if(id){
+     group=Math.max(0,groups.findIndex(g=>g.id===id));
+     $('#rulesearch').value='';
+   }
+   world();
+ }
+ if(panel==='archive')archive();
+ blockIds.forEach(p=>$('#'+p).hidden=p!==panel);
+ const active=({catalog:'mods',mod:'mods',archive:'news',article:'news'})[key]||key;
+ for(const node of document.querySelectorAll('nav a')){
+ if(node.hash==='#'+active)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current');
+ }
+ document.title='RISEN — '+(panel==='home'?'7 Days to Die':document.getElementById(panel).querySelector('h1')?.textContent||'7 Days to Die');
+ const section=panel==='home'&&['mods','start','news','faq','community','bug-report'].includes(key)&&document.getElementById(key);
+ if(section)section.scrollIntoView();else window.scrollTo(0,0);
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+window.addEventListener('hashchange',route);route();window.addEventListener('load',()=>requestAnimationFrame(route),{once:true});
+dialog.addEventListener('click',event=>{
+ if(event.target!==dialog)return;
+ const {left, right, top, bottom}=dialog.getBoundingClientRect();
+ if(event.clientX<left || event.clientX>right || event.clientY<top || event.clientY>bottom)dialog.close();
+});
+dialog.addEventListener('close',()=>{
+ if(location.hash==='#antivirus')history.replaceState(null,'','#start');
+});
+for(const node of document.querySelectorAll('[data-install]')) node.onclick=()=>dialog.showModal();
+$('#close').onclick=$('#cancel').onclick=()=>dialog.close();
+function menu(show){$('#menu').classList.toggle('open',show);$('#toggle').setAttribute('aria-expanded',String(show));$('#toggle').setAttribute('aria-label',show?'Закрыть меню':'Открыть меню')}
+$('#toggle').onclick=()=>menu(!$('#menu').classList.contains('open'));
+document.addEventListener('click',e=>{if(!e.target.closest('#toggle'))menu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#menu').classList.contains('open')){menu(false);$('#toggle').focus()}});
+for(const node of document.querySelectorAll('.ip'))node.onclick=async()=>{
+ const t=$('#toast'),s=node.querySelector('span');
+ try{await navigator.clipboard.writeText(s.textContent);t.textContent='Адрес скопирован'}
+ catch{const r=document.createRange();r.selectNodeContents(s);getSelection().removeAllRanges();getSelection().addRange(r);t.textContent='Адрес выделен для копирования'}
+ t.hidden=false;clearTimeout(t.timer);t.timer=setTimeout(()=>t.hidden=true,2000);
+};
 
 const releaseButtons = [...document.querySelectorAll("a[data-download]")];
 const playerDownload = new URL(releaseButtons[0].href);
@@ -140,7 +216,7 @@ async function refreshRelease() {
     url.searchParams.set("v", version);
     for (const link of releaseButtons) link.href = url.href;
     const megabytes = (size / 1048576).toLocaleString("ru-RU", {maximumFractionDigits: 1});
-    byId("file-info").textContent = "v" + version + " · " + megabytes + " МБ";
+    $("#file-info").textContent = " · " + megabytes + " МБ";
   } catch {
     // The permanent download link also works without the version label.
   } finally {
@@ -152,117 +228,3 @@ refreshRelease();
 document.addEventListener("visibilitychange", refreshRelease);
 window.addEventListener("pageshow", refreshRelease);
 window.setInterval(refreshRelease, releaseRefreshMs);
-function openDialog(dialog) {
-  dialog.showModal();
-  document.body.classList.add("modal-open");
-}
-for (const dialog of document.querySelectorAll("dialog")) {
-  dialog.querySelector("[data-close]").addEventListener("click",()=>dialog.close());
-  dialog.addEventListener("close",()=>{
-    document.body.classList.toggle("modal-open", Boolean(document.querySelector("dialog[open]")));
-  });
-  dialog.addEventListener("click",event=>{
-    if (event.target !== dialog) return;
-    const box=dialog.getBoundingClientRect();
-    if(event.clientX<box.left || event.clientX>box.right || event.clientY<box.top || event.clientY>box.bottom) dialog.close();
-  });
-}
-function showMod(pick, entry) {
-  byId("mod-photo").src=entry.image;
-  byId("mod-category").textContent=pick.category;
-  byId("mod-title").textContent=pick.title;
-  byId("mod-description").textContent=pick.id==="project-z" ? pick.description : entry.description;
-  byId("mod-tips").replaceChildren(...(pick.tips || entry.tips).map(tip=>el("li","",tip)));
-  openDialog(byId("mod-dialog"));
-}
-for (const pick of picks) {
-  const entry = mods.find(mod=>mod.id===pick.id);
-  const card=el("button","card");
-  card.type="button";
-  card.setAttribute("aria-label","Подробнее о модификации «"+pick.title+"»");
-  const img=el("img","card-image");
-  img.src=entry.image; img.width=1200; img.height=400; img.loading="lazy";
-  img.alt="";
-  const body=el("span","card-body");
-  const heading=el("span","card-line");
-  heading.append(el("span","card-category",pick.category),icon("external"));
-  body.append(heading,el("span","card-title",pick.title),el("span","card-desc",pick.description));
-  card.append(img,body);
-  card.addEventListener("click",()=>showMod(pick,entry));
-  byId("featured").append(card);
-}
-const catalogButton = byId("open-catalog");
-catalogButton.textContent="Весь каталог";
-catalogButton.append(el("span","count",String(mods.length)),icon("arrow"));
-const categories=[...new Set(mods.flatMap(mod=>[mod.category,...(mod.topics || []).map(topic=>topic.category)]))].sort((a,b)=>a.localeCompare(b,"ru"));
-for (const category of categories) {
-  const option = el("option","",category);
-  option.value=category;
-  byId("category").append(option);
-}
-function fold(value) {
-  return value.toLocaleLowerCase("ru").replace(/ё/g,"е");
-}
-function filterCatalog() {
-  const query=fold(byId("search").value.trim());
-  const category=byId("category").value;
-  function matchesText(entry) {
-    return fold([entry.id, entry.title, entry.category, entry.description].join(" ")).includes(query);
-  }
-  const entries = [];
-  for (const mod of mods) {
-    const parentCategory = !category || mod.category === category;
-    const parentText = matchesText(mod);
-    const topics = (mod.topics || []).filter(topic =>
-      (parentCategory || topic.category === category) && (parentText || matchesText(topic)));
-    if ((parentCategory && parentText) || topics.length) entries.push({mod, topics});
-  }
-  byId("results").textContent=entries.length ? "Найдено: "+entries.length+" из "+mods.length : "По этому запросу модификаций нет. Попробуй изменить поиск или категорию.";
-  const rows=entries.map(({mod, topics})=>{
-    const detail=el("details");
-    const title=el("summary","",mod.title);
-    detail.append(title,el("small","",mod.category),el("p","",mod.description));
-    detail.addEventListener("toggle", function showBanner() {
-      if (!detail.open) return;
-      const image = el("img", "catalog-banner");
-      image.width = 960;
-      image.height = 320;
-      image.alt = "";
-      image.src = mod.image;
-      title.after(image);
-      detail.removeEventListener("toggle", showBanner);
-    });
-    for(const tip of mod.tips) detail.append(el("p","",tip));
-    if (topics.length) {
-      const sections = el("div", "catalog-topics");
-      for (const topic of topics) {
-        const section = el("details");
-        section.append(el("summary", "", topic.title), el("p", "", topic.description));
-        for (const tip of topic.tips) section.append(el("p", "", tip));
-        sections.append(section);
-      }
-      detail.append(sections);
-    }
-    return detail;
-  });
-  byId("catalog-items").replaceChildren(...rows);
-  byId("catalog-items").scrollTop=0;
-}
-catalogButton.addEventListener("click",()=>{
-  filterCatalog(); openDialog(byId("catalog-dialog")); byId("search").focus();
-});
-byId("search").addEventListener("input",filterCatalog);
-byId("category").addEventListener("change",filterCatalog);
-
-const copy=byId("copy-address");
-copy.addEventListener("click",async()=>{
-  const address=byId("server-address");
-  try {
-    await navigator.clipboard.writeText(address.textContent);
-    byId("copy-status").textContent="Адрес скопирован";
-  } catch {
-    const range=document.createRange();range.selectNodeContents(address);
-    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-    byId("copy-status").textContent="Адрес выделен для копирования";
-  }
-});
