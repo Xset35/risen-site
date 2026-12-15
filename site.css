@@ -148,26 +148,10 @@ summary:after{content:'+';font-size:24px;line-height:1}
 details[open] summary:after{content:'−';color:var(--r)}
 #questions p,.topics p{margin:0 24px 17px 0}
 .camp{padding:4.4% 0;background:#050607}
-.camp-viewport{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
-.camp-viewport:after{content:"";position:absolute;inset:0;background:linear-gradient(to right,#050607 1%,#050607e8 21%,transparent 55%)}
-/* Keep every moving detail in the same coordinate space as the original artwork. */
-.camp-art{
-  --photo:url(assets/bm-valley.webp);
-  --anchor:88%;
-  position:absolute;top:var(--anchor);transform:translateY(calc(-1 * var(--anchor)));
-  width:100%;aspect-ratio:3/2;isolation:isolate;container-type:inline-size;
-  background:var(--photo) 0 0/100% 100% no-repeat
-}
-.camp-art span{position:absolute;background-image:var(--photo);background-repeat:no-repeat}
-.camp-art .camp-light{
-  inset:62% 3% 0 34%;mix-blend-mode:screen;
-  background:radial-gradient(ellipse 29% 42% at 56% 63%,#ff991ea8,#ff6d1236 53%,transparent),
-             radial-gradient(ellipse 13% 38% at 16% 28%,#ff833230,transparent),
-             radial-gradient(ellipse 10% 27% at 78% 24%,#ff833242,transparent)
-}
-.camp-art .camp-ember{
-  width:max(1.4px,.12cqw);height:max(2.4px,.28cqw);
-  border-radius:55%;background:#ffdc91;box-shadow:0 0 2px #ff8828,0 0 5px #ff5400
+.camp:before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  background:linear-gradient(to right,#050607 1%,#050607e8 21%,transparent 55%),
+             url(assets/bm-valley.webp) center 88%/100% auto no-repeat
 }
 .camp p{max-width:100%}
 .soc{gap:12px;margin-top:24px}
@@ -359,9 +343,11 @@ ol li{padding-left:42px}
 .faqgrid{gap:15px}.radio:before{background-size:cover,cover}
 .camp p{font-size:14px}
 .camp{padding:25px 0 max(176px,35vw);background:#08090b}
-.camp-viewport{top:auto;height:max(167px,33vw)}
-.camp-viewport:after{background:linear-gradient(#08090b,transparent 35%)}
-.camp-art{width:max(100%,506px);left:75%;top:100%;transform:translate(-75%,-100%)}
+.camp:before{
+  top:auto;height:max(167px,33vw);
+  background:linear-gradient(#08090b,transparent 35%),
+             url(assets/bm-valley.webp) 75% bottom/max(100%,506px) auto no-repeat
+}
 .soc{gap:9px}.soc a,.outline{padding:10px 14px;font-size:14px}
 .bug{flex-direction:column;align-items:flex-start;padding:20px 0;gap:14px}.bug p{font-size:14px}
 .bottom .inner{padding:17px 0}.bottom small{display:none}
@@ -416,10 +402,9 @@ h2{font-size:20px}.facts>a{padding-left:7%}.facts svg{height:21px;width:21px}
 @media(max-width:760px){#rulesearch{font-size:15px}}
 
 @media(min-width:761px) and (max-width:1280px){
-  .camp-viewport{left:clamp(0px,389px - 30vw,12%)}
-  .camp-art{--anchor:89%}
+  .camp:before{left:clamp(0px,389px - 30vw,12%);background-position:center,center 89%}
 }
-@media(min-width:761px) and (max-width:960px){.camp-art{--anchor:100%}}
+@media(min-width:761px) and (max-width:960px){.camp:before{background-position:center,center bottom}}
 @media(max-width:500px){
  .pad{padding:18px}
  .pad .actions{flex-direction:column;align-items:stretch;gap:12px}
