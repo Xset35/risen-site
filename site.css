@@ -32,7 +32,7 @@ header{background:#09090a;border-bottom:var(--line);position:relative;z-index:2}
 .team-mark{position:relative;overflow:hidden}
 .team-mark img{position:absolute;height:auto}
 .wordmark{width:100%;top:1.05%;left:0}
-.community-mark{width:98.78%;bottom:-18.55%;left:.61%}
+.community-mark{width:98.97%;bottom:-20.86%;left:0.31%}
 nav{height:100%;gap:clamp(18px,2.38vw,46px)}
 nav a{
   display:flex;align-items:center;gap:.65em;height:100%;
