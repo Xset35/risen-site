@@ -171,7 +171,7 @@ function route(){
  }
  if(panel==='archive')archive();
  blockIds.forEach(p=>$('#'+p).hidden=p!==panel);
- const active=({catalog:'mods',mod:'mods',archive:'news',article:'news'})[key]||key;
+ const active=({mods:'catalog',mod:'catalog',archive:'news',article:'news'})[key]||key;
  for(const node of document.querySelectorAll('nav a')){
  if(node.hash==='#'+active)node.setAttribute('aria-current','page');else node.removeAttribute('aria-current');
  }
