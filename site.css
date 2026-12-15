@@ -27,14 +27,10 @@ header{background:#09090a;border-bottom:var(--line);position:relative;z-index:2}
 }
 .brand{gap:clamp(13px,1.45vw,22px)}
 .bar .brand{flex:none}
-.bar .brand img{width:clamp(86px,7.25vw,140px)}
+.bar .brand img:last-child{width:clamp(86px,7.25vw,140px)}
 .brand i{width:1px;height:var(--divider,clamp(25px,2.8vw,48px));background:#ffffff8c}
-/* Window onto the original 4096 × 1365 banner, from (1182,421) to (2898,854). */
-.wordmark{
-  width:clamp(95px,7.6vw,146px);aspect-ratio:1716/433;
-  background:url(assets/risen-team.png) 49.66% 45.17%/238.69% auto no-repeat;
-  mix-blend-mode:lighten
-}
+/* Balance the transparent space above TEAM without cropping the logo. */
+.wordmark{width:clamp(108px,9vw,174px);height:auto;margin-bottom:clamp(3px,.3vw,6px)}
 nav{height:100%;gap:clamp(18px,2.38vw,46px)}
 nav a{
   display:flex;align-items:center;gap:.65em;height:100%;
@@ -359,7 +355,7 @@ nav a{height:auto;gap:12px;padding:12px var(--pad);font-size:16px}
 @media(max-width:760px){
 :root{--pad:5%}
 h2{font-size:25px}
-.bar{height:58px;margin-inline:var(--pad)}.brand{gap:10px}.wordmark{width:86px}.bar .brand img{width:75px}
+.bar{height:58px;margin-inline:var(--pad)}.brand{gap:10px}.wordmark{width:104px}.bar .brand img:last-child{width:75px}
 .online{font-size:13px}.online svg{display:none}#toggle{padding-left:13px}
 .hero .art{position:relative;height:min(54vw,340px);margin-bottom:-30px}
 .hero .ruins{width:182%;height:55.33cqw;left:-82%}
@@ -416,7 +412,7 @@ dl>div{padding:10px;column-gap:13px;font-size:13px}
 .read .eyebrow{margin-top:19px}.pad{padding:19px}.pad .cta{font-size:14px}.pad .actions{flex-wrap:wrap}
 }
 @media(max-width:425px){
-.wordmark{width:74px}.bar .brand img{width:63px}.brand i{height:21px}
+.wordmark{width:95px}.bar .brand img:last-child{width:63px}.brand i{height:21px}
 .online{font-size:12px}.online i{width:6px;height:6px}
 .copy .actions,.startcontent .actions{gap:12px}.actions a:not(.cta){gap:5px}
 .cta{padding-inline:13px}.startcontent .ip{font-size:12px}
@@ -425,7 +421,7 @@ h2{font-size:22px}.head .link{font-size:12px}.facts>a{gap:10px}
 
 }
 @media(max-width:369px){
-.bar{margin-inline:3%}.wordmark{width:68px}.bar .brand img{width:57px}
+.bar{margin-inline:3%}.wordmark{width:83px}.bar .brand img:last-child{width:57px}
 .bottom .brand img{width:90px}.bottom .brand img+ i+img{width:78px}
 #toggle{padding-left:7px}.bar .brand{gap:6px}.copy .actions{gap:11px}.copy .actions a{font-size:12px}.actions a:not(.cta) svg,.head svg{display:none}
 .copy .cta{padding-inline:10px;font-size:13px}.startcontent .actions{gap:14px}.startcontent .cta{font-size:13px;padding:10px}
