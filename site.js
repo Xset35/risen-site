@@ -16,10 +16,10 @@ const news = Array.from($('#news-source').content.querySelectorAll('article'), a
 const groups = Array.from($('#world-source').content.querySelectorAll('.rule-group'), section => ({
   id: section.id,
   title: section.querySelector('summary span').textContent,
-  rows: Array.from(section.querySelectorAll('dl > div'), row => ({
-    key: row.querySelector('dt').textContent,
-    value: row.querySelector('dd').textContent
-  }))
+  rows: Array.from(section.querySelectorAll('dl > div'), row => {
+    const dt=row.querySelector('dt'), dd=row.querySelector('dd');
+    return { key:dt.textContent, value:dd.textContent, shortKey:dt.dataset.short, shortValue:dd.dataset.short };
+  })
 }));
 const {mods}=window.risenCatalog;
 const noun = new Intl.PluralRules('ru').select(mods.length);
@@ -83,12 +83,24 @@ function useSelect(id,labels,value,fn){
  picker.value=String(value);
  picker.onchange=()=>fn(Number(picker.value));
 }
+const narrowRules = matchMedia('(max-width:425px)');
+function ruleRow({key,value,shortKey,shortValue}){
+ if(narrowRules.matches){
+  key=shortKey||key;
+  value=shortValue||value;
+ }
+ return '<div><dt>'+esc(key)+'</dt><dd>'+esc(value)+'</dd></div>';
+}
 function world(){
  const q=fold($('#rulesearch').value);
- const show=groups.map(g=>g.rows.filter(r=>q.split(/\s+/).every(w=>fold(g.title+' '+r.key+' '+r.value).includes(w))));
+ const words=q.split(/\s+/);
+ const show=groups.map(g=>g.rows.filter(r=>{
+  const text=fold([g.title,r.key,r.value,r.shortKey,r.shortValue].join(' '));
+  return words.every(w=>text.includes(w));
+ }));
  $('#groups').innerHTML=groups.map((g,i)=>side(g.title,show[i].length,i,!q&&group===i)).join('');
  useSelect('groups',groups.map(g=>g.title+'  ·  '+g.rows.length),group,i=>{group=i;$('#rulesearch').value='';world()});
- $('#params').innerHTML=groups.map((g,i)=>!show[i].length||(!q&&group!==i)?'':'<section><h3>'+esc(g.title)+'</h3><dl>'+show[i].map(r=>'<div><dt>'+esc(r.key)+'</dt><dd>'+esc(r.value)+'</dd></div>').join('')+'</dl></section>').join('')||empty;
+ $('#params').innerHTML=groups.map((g,i)=>!show[i].length||(!q&&group!==i)?'':'<section><h3>'+esc(g.title)+'</h3><dl>'+show[i].map(ruleRow).join('')+'</dl></section>').join('')||empty;
 }
 const capacity = groups[0].rows.find(r => r.key === 'Мест на сервере');
 $('#server-status').addEventListener('server-capacity', event => {
@@ -97,6 +109,7 @@ $('#server-status').addEventListener('server-capacity', event => {
     if (!$('#world').hidden) world();
   }
 });
+narrowRules.addEventListener('change',()=>{if(!$('#world').hidden)world()});
 $('#rulesearch').oninput=world;
 $('#groups').onclick=e=>{const b=e.target.closest('button');if(b){group=+b.dataset.index;$('#rulesearch').value='';world();}};
 let category=0;

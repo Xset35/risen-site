@@ -8,9 +8,9 @@
 <link rel="preload" as="image" href="assets/bm-keyart.webp">
 <link rel="preload" href="assets/type/golostext-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/type/type.css?v=bb47d9f488">
-<link rel="stylesheet" href="site.css?v=8a8574fedf">
+<link rel="stylesheet" href="site.css?v=cab4af37e3">
 <script src="catalog.js?v=e5fdcda419" defer></script>
-<script src="site.js?v=4dede7095c" defer></script>
+<script src="site.js?v=4495feec44" defer></script>
 <script src="server-status.js?v=4382bacd2c" defer></script>
 </head>
 <body><svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -22,6 +22,11 @@
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.7 13A9 9 0 0 1 11 3.3 9 9 0 1 0 20.7 13Z"/><path d="M17 3v4m-2-2h4"/></symbol>
 <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h2"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10 12 2l9 8v11h-6v-8H9v8H3Z"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9.5 5v10L12 22l-9.5-5V7L12 2Zm-9.5 5 9.5 5 9.5-5M12 12v10"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M5 2.5 21 12 5 21.5Z"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M2 5v5h5m-4.8 0a9.6 9.6 0 1 1 2.4 8M12 7v5l3 2"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.3 8.8a2.8 2.8 0 1 1 4.2 2.5c-1 .6-1.5 1-1.5 2.2M12 17h.01"/></symbol>
 <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
 <symbol id="i-pc" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="1.5"/><path d="M8 21h8m-4-4v4"/></symbol>
 <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6.5" rx="1"/><rect x="2" y="14" width="20" height="6.5" rx="1"/><path d="M5.5 7.25h1m-1 10h1"/></symbol>
@@ -31,8 +36,15 @@
 <symbol id="i-atlas" viewBox="0 0 24 24"><path d="m5 7-3 1.5v13L8 19l8 2.5 6-2V6l-3 1m-11 7v5m8-5v7M17 7c0 3.5-5 8-5 8S7 10.5 7 7a5 5 0 0 1 10 0Z"/><circle cx="12" cy="7" r="1.25"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></symbol>
 <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20v-3m5 3v-8m5 8V8m5 12V3" stroke-width="2.6" stroke-linecap="square"/></symbol></defs></svg>
-<header id="top"><div class="bar inner"><a class="brand" href="#home" aria-label="На главную"><img src="assets/brand.png" alt="RISEN Team"><i></i><img src="assets/bm-7days-logo.webp" alt="7 Days to Die"></a>
-<nav id="menu"><a href="#home">Главная</a><a href="#world">О сервере</a><a href="#mods">Моды</a><a href="#start">Как начать</a><a href="#news">Обновления</a><a href="#faq">FAQ</a></nav>
+<header id="top"><div class="bar inner"><a class="brand" href="#home" aria-label="RISEN Team — на главную"><span class="wordmark" aria-hidden="true"></span><i></i><img src="assets/bm-7days-logo.webp" alt="7 Days to Die"></a>
+<nav id="menu" aria-label="Основное меню">
+  <a href="#home"><svg aria-hidden="true"><use href="#i-home"/></svg>Главная</a>
+  <a href="#world"><svg aria-hidden="true"><use href="#i-server"/></svg>О сервере</a>
+  <a href="#mods"><svg aria-hidden="true"><use href="#i-box"/></svg>Моды</a>
+  <a href="#start"><svg aria-hidden="true"><use href="#i-play"/></svg>Как начать</a>
+  <a href="#news"><svg aria-hidden="true"><use href="#i-history"/></svg>Обновления</a>
+  <a href="#faq"><svg aria-hidden="true"><use href="#i-help"/></svg>FAQ</a>
+</nav>
 <a href="#world" class="online" id="server-status" data-state="pending" title="Статус сервера"><i></i><span>Проверка…</span><b></b><svg aria-hidden="true"><use href="#i-bars"/></svg></a><button aria-controls="menu" id="toggle" aria-expanded="false" aria-label="Меню"><svg aria-hidden="true"><use href="#i-menu"/></svg></button></div></header>
 <main id="main">
 <div id="home">
@@ -487,11 +499,11 @@
         <dl>
           <div><dt>Блоков притязания на игрока</dt><dd>1</dd></div>
           <div><dt>Размер привата</dt><dd>41 × 41 блок</dd></div>
-          <div><dt>Минимальное расстояние между блоками притязания</dt><dd>20 блоков, кроме союзников</dd></div>
-          <div><dt>Срок действия привата после выхода владельца</dt><dd>30 реальных дней</dd></div>
+          <div><dt data-short="Мин. расстояние между блоками привата">Минимальное расстояние между блоками притязания</dt><dd>20 блоков, кроме союзников</dd></div>
+          <div><dt data-short="Срок привата после выхода владельца">Срок действия привата после выхода владельца</dt><dd>30 реальных дней</dd></div>
           <div><dt>Ослабление защиты со временем</dt><dd>Полная защита до истечения срока</dd></div>
-          <div><dt>Когда владелец онлайн</dt><dd>Посторонние игроки не могут повредить блоки</dd></div>
-          <div><dt>Когда владелец офлайн</dt><dd>Посторонние игроки не могут повредить блоки</dd></div>
+          <div><dt>Когда владелец онлайн</dt><dd data-short="Посторонние не могут повредить блоки">Посторонние игроки не могут повредить блоки</dd></div>
+          <div><dt>Когда владелец офлайн</dt><dd data-short="Посторонние не могут повредить блоки">Посторонние игроки не могут повредить блоки</dd></div>
           <div><dt>Переход к офлайн-защите</dt><dd>Сразу после выхода (0 минут)</dd></div>
         </dl>
       </details>
@@ -575,7 +587,7 @@
           <div><dt>Рабочие станции в пустошах</dt><dd>Нет</dd></div>
           <div><dt>Частота кровавой луны</dt><dd>Дней: 7</dd></div>
           <div><dt>Диапазон кровавой луны</dt><dd>Дней: 0</dd></div>
-          <div><dt>Орда Кровавой луны с модом</dt><dd>До 32 на одиночку, до 64 на группу. Общий предел орды — 128</dd></div>
+          <div><dt>Орда Кровавой луны с модом</dt><dd data-short="До 32 соло, до 64 на группу, всего до 128">До 32 на одиночку, до 64 на группу, всего до 128</dd></div>
           <div><dt>Предупреждение о кровавой луне</dt><dd>Утро</dd></div>
           <div><dt>Сброс груза с самолета</dt><dd>Дней: 3</dd></div>
           <div><dt>Вариативность воздушных сбросов</dt><dd>Нет</dd></div>
@@ -588,7 +600,7 @@
           <div><dt>Разрешить карту</dt><dd>Да</dd></div>
           <div><dt>Разрешить компас</dt><dd>Да</dd></div>
           <div><dt>Разрешить экранные маркеры</dt><dd>Да</dd></div>
-          <div><dt>Показать информацию о местоположении</dt><dd>Да</dd></div>
+          <div><dt data-short="Показывать местоположение">Показать информацию о местоположении</dt><dd>Да</dd></div>
           <div><dt>Показывать день и время</dt><dd>Да</dd></div>
         </dl>
       </details>
@@ -596,9 +608,9 @@
         <summary><span>Добыча и ресурсы</span><small aria-hidden="true">25</small></summary>
         <dl>
           <div><dt>Макс. качество добычи</dt><dd>По умолчанию</dd></div>
-          <div><dt>Глобальная эффективность поиска добычи</dt><dd>По умолчанию</dd></div>
+          <div><dt data-short="Общая эффективность поиска добычи">Глобальная эффективность поиска добычи</dt><dd>По умолчанию</dd></div>
           <div><dt>Эффективность поиска добычи в биоме</dt><dd>По умолчанию</dd></div>
-          <div><dt>Эффективность поиска добычи в важных объектах</dt><dd>По умолчанию</dd></div>
+          <div><dt data-short="Эффективность поиска добычи в POI">Эффективность поиска добычи в важных объектах</dt><dd>По умолчанию</dd></div>
           <div><dt>Дней до повторного появления добычи</dt><dd>7</dd></div>
           <div><dt>Таймер добычи</dt><dd>100%</dd></div>
           <div><dt>Частота появления добычи</dt><dd>100%</dd></div>
@@ -661,7 +673,7 @@
           <div><dt>Глобальный этап торговли</dt><dd>По умолчанию</dd></div>
           <div><dt>Макс. качество у торговцев</dt><dd>По умолчанию</dd></div>
           <div><dt>Количество предметов у торговцев</dt><dd>Очень высок.</dd></div>
-          <div><dt>Количество предметов у торговых автоматов</dt><dd>Очень высок.</dd></div>
+          <div><dt data-short="Число предметов в торговых автоматах">Количество предметов у торговых автоматов</dt><dd>Очень высок.</dd></div>
           <div><dt>Сброс торговцев</dt><dd>Дней: 7</dd></div>
           <div><dt>Сброс торговых автоматов</dt><dd>По умолчанию</dd></div>
           <div><dt>Цена продажи</dt><dd>100%</dd></div>
