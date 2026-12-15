@@ -25,11 +25,14 @@ header{background:#09090a;border-bottom:var(--line);position:relative;z-index:2}
   --bar-text:clamp(14px,1.16vw,22px)
 }
 .bar,.bottom{--divider:clamp(25px,1.96vw,38px)}
-.brand{flex:none;gap:clamp(13px,1.45vw,22px)}
-.brand img{width:clamp(96px,7.4vw,144px);height:auto}
+.brand{--logo:clamp(96px,7.4vw,144px);flex:none;gap:clamp(13px,1.45vw,22px)}
+.brand>img,.team-mark{width:var(--logo);aspect-ratio:2120/1040}
 .brand i{width:1px;height:var(--divider);background:#ffffff8c}
-/* Match the visible tops of TEAM and 7, including the PNG's transparent inset. */
-.wordmark{align-self:flex-start;translate:0 1.5%}
+/* Both logos occupy the same box. Align the visible ink inside the transparent margins. */
+.team-mark{position:relative;overflow:hidden}
+.team-mark img{position:absolute;height:auto}
+.wordmark{width:100%;top:1.05%;left:0}
+.community-mark{width:98.78%;bottom:-18.55%;left:.61%}
 nav{height:100%;gap:clamp(18px,2.38vw,46px)}
 nav a{
   display:flex;align-items:center;gap:.65em;height:100%;
@@ -276,7 +279,7 @@ dialog{padding:0;width:min(93vw,530px);margin:auto}
 dialog::backdrop{background:#020304dc}
 .modalart{aspect-ratio:3;display:grid;place-items:center}
 .modalart:before{background-image:linear-gradient(90deg,black,transparent 70%),url(assets/bm-valley.webp);background-size:cover,100% auto}
-.modalart img{width:40%;margin-right:40%}
+.modalart .team-mark{width:40%;margin-right:40%}
 #close{position:absolute;z-index:1;right:10px;top:10px;background:#080809c9;padding:7px}
 .pad{padding:25px}
 .pad h2{font-size:26px;margin-bottom:8px}
@@ -310,6 +313,7 @@ nav{gap:1.7vw}nav a{gap:.5em}
 .startcontent{width:46%}
 .camp{padding:4% 0}
 .faqgrid{gap:24px}.bar{height:64px}
+.brand{--logo:108px}
 #questions summary{font-size:15px}
 .side{padding:10px 11px}.topics summary{font-size:15px}
 #archivelist .headline{grid-template-columns:26% auto 16px}.headline b{font-size:16px}
@@ -349,7 +353,7 @@ nav a{height:auto;gap:12px;padding:12px var(--pad);font-size:16px}
 @media(max-width:760px){
 :root{--pad:5%}
 h2{font-size:25px}
-.bar{height:58px;margin-inline:var(--pad)}.brand{gap:10px}.brand img{width:90px}
+.bar{height:58px;margin-inline:var(--pad)}.brand{--logo:98px;gap:10px}
 .online{font-size:13px}.online svg{display:none}#toggle{padding-left:13px}
 .hero .art{
   position:relative;top:auto;translate:none;width:100%;height:min(48vw,320px);
@@ -388,7 +392,7 @@ ol li{padding-left:42px}
 }
 .soc{gap:9px}.soc a,.outline{padding:10px 14px;font-size:14px}
 .bug{flex-direction:column;align-items:flex-start;padding:20px 0;gap:14px}.bug p{font-size:14px}
-.bottom .inner{padding:17px 0}.bottom small{display:none}
+.bottom .inner{padding:17px 0}
 .vista{padding:30px 0}.vista h1{font-size:clamp(30px,7vw,46px);margin:10px 0}.serverip{font-size:13px;gap:9px}
 .vista:before{background-size:cover,auto 203%;background-position:center,93% 0}
 .worldbody,.page{padding:22px 0 32px}.browse aside h3{display:none}
@@ -407,7 +411,7 @@ dl>div{padding:10px;column-gap:13px;font-size:13px}
 .read .eyebrow{margin-top:19px}.pad{padding:19px}.pad .cta{font-size:14px}.pad .actions{flex-wrap:wrap}
 }
 @media(max-width:425px){
-.brand img{width:78px}.brand i{height:21px}
+.brand{--logo:clamp(78px,40vw - 70px,96px)}.brand i{height:21px}
 .online{font-size:12px}.online i{width:6px;height:6px}
 .copy .actions,.startcontent .actions{gap:12px}.actions a:not(.cta){gap:5px}
 .cta{padding-inline:13px}.startcontent .ip{font-size:12px}
@@ -416,7 +420,7 @@ h2{font-size:22px}.head .link{font-size:12px}.facts>a{gap:10px}
 
 }
 @media(max-width:369px){
-.bar{margin-inline:3%}.brand img{width:70px}
+.bar{margin-inline:3%}.brand{--logo:clamp(70px,40vw - 58px,86px)}
 #toggle{padding-left:7px}.brand{gap:6px}.copy .actions{gap:11px}.copy .actions a{font-size:12px}.actions a:not(.cta) svg,.head svg{display:none}
 .copy .cta{padding-inline:10px;font-size:13px}.startcontent .actions{gap:14px}.startcontent .cta{font-size:13px;padding:10px}
 h2{font-size:20px}.facts>a{padding-left:7%}.facts svg{height:21px;width:21px}
