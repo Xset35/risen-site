@@ -44,8 +44,25 @@ body:has(dialog[open]){overflow:hidden}
 .eyebrow{font-size:clamp(12px,.96vw,18px);font-weight:550;letter-spacing:.045em;text-transform:uppercase;gap:14px}
 .eyebrow:before{content:'';width:35px;height:3px;background:#f51519}
 .eyebrow i,.copy small i{font-style:normal}
-.hero h1{width:clamp(335px,31vw,597px);aspect-ratio:490/193;background:url(assets/bm-keyart.webp) 7.3% 20.89%/323.673% auto no-repeat;clip-path:polygon(0 0,69% 0,69% 49%,99% 49%,99% 100%,0 100%);mix-blend-mode:lighten;margin:.67vw 0 .44vw -.35vw}
-.hero h1 span{display:block;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+.hero h1,.vista h1{
+  font:800 clamp(50px,5vw,99px)/1.07 Impact,'Golos Text',sans-serif;
+  font-synthesis:none;letter-spacing:0;text-transform:uppercase;color:#f5efdf
+}
+.hero h1{
+  --title-width:clamp(335px,31vw,595px);
+  width:var(--title-width);container:slogan / inline-size;
+  font-size:calc(var(--title-width) / 5);margin:.025em 0 .08em
+}
+.hero h1 span{
+  display:block;width:max-content;white-space:nowrap;
+  transform-origin:left;transform:scaleX(.67)
+}
+.hero h1 span+span{margin-top:-.095em;color:#e00c10}
+/* Impact fits more characters per line than the wider fallback font. */
+@container slogan (width >= 8.5ch){
+  .hero h1 span:first-child{transform:scaleX(.93)}
+  .hero h1 span+span{transform:scaleX(.89)}
+}
 .copy p{font-size:clamp(15px,1.18vw,22px);font-weight:450}
 .actions{gap:clamp(20px,2.5vw,47px);margin-top:clamp(20px,1.98vw,38px)}
 .cta{gap:.65em;padding:.75em 1.53em;justify-content:center;line-height:1.25;font-size:clamp(16px,1.32vw,24px);background:#ca0d10;color:white;font-weight:650}
@@ -185,13 +202,19 @@ details[open] summary:after{content:'−';color:var(--r)}
 .content,.read section,.read aside{min-width:0}
 .vista{padding:4.7% 0}
 .vista:before{background-image:linear-gradient(to right,#07080ad9 2%,transparent 73%),url(assets/bm-valley.webp);background-size:cover,100% auto;background-position:center,100% 1%}
-.vista h1{font:800 clamp(50px,5vw,99px)/1.07 Impact,'Golos Text',sans-serif;font-synthesis:none;letter-spacing:0;text-transform:uppercase;margin:15px 0;color:#f5efdf}
+.vista h1{margin:15px 0}
 @supports (background-clip:text) or (-webkit-background-clip:text){
   @media(forced-colors:none){
-    .vista h1{
+    .vista h1,.hero h1 span{
       background:linear-gradient(#1b100598,transparent 32%,transparent 78%,#281b1040),
         #f5efdf url(assets/bm-ivory.webp) left 54%/8em auto;
-      -webkit-background-clip:text;background-clip:text;color:transparent;
+      -webkit-background-clip:text;background-clip:text;color:transparent
+    }
+    .hero h1 span{background-size:auto,6.35em auto}
+    .hero h1 span+span{
+      background-image:linear-gradient(#d20a0f,#f00c11 32%,#e20b08 72%,#be0807),url(assets/bm-ivory.webp);
+      background-position:center,center 72%;
+      background-blend-mode:multiply,normal;color:transparent
     }
   }
 }
@@ -248,13 +271,12 @@ dialog::backdrop{background:#020304dc}
 
 .ruins{height:30.4cqw;bottom:auto}
 .ruins:after{mask-image:linear-gradient(to right,transparent 35.4%,black 39%),linear-gradient(to bottom,black 53%,transparent 60%);mask-composite:intersect}
-.hero h1{margin-top:min(.67vw,13px);margin-bottom:min(.44vw,9px);margin-left:max(-.35vw,-7px)}
 .copy small{margin-top:min(.58vw,11px)}
 .facts{padding:.91% 0}
 .thumb:has(img){background:transparent}
 #archivelist .thumb:has(img),.read aside .thumb:has(img){aspect-ratio:3}
 .read li,.read p,.topics summary,.title h1,.read h1,.modrow b,.headline b,.side,dt,dd{overflow-wrap:anywhere}
-@media(min-width:1920px){.hero h1{width:595px}.desk{width:76%}}
+@media(min-width:1920px){.desk{width:76%}}
 @media(max-width:1230px){
 :root{--pad:3.7%}
 nav{gap:2vw}
@@ -287,7 +309,7 @@ nav{display:none;position:absolute;top:100%;background:#0d0e10;width:100%;left:0
 nav.open{display:block}nav a{display:block;padding:11px var(--pad);font-size:16px}nav [aria-current]:after{display:none}nav [aria-current]{color:var(--r)}
 .hero .ruins{width:128%;left:-19%;height:38.91cqw}
 .copy{min-height:38.91cqw}
-.hero h1{width:33vw}
+.hero h1{--title-width:33vw}
 .copy p{max-width:320px}.copy .actions{gap:16px;margin-top:16px}
 .copy .cta{font-size:14px}
 .copy small{margin-top:7px}.ruins:after{display:none}
@@ -319,7 +341,7 @@ h2{font-size:25px}
 .ruins:before{mask-image:linear-gradient(to top,transparent 1%,black 37%)}
 .hero{background:#080809}
 .copy{min-height:0;margin-inline:var(--pad);padding:0 0 23px}
-.hero h1{width:min(72vw,330px);margin:10px 0 7px -3px}
+.hero h1{--title-width:min(72vw,330px);margin:7px 0 6px}
 .copy p{font-size:15px;max-width:none;text-wrap:pretty}
 .copy .actions{gap:18px}.copy .cta{min-height:43px}.copy small{font-size:12px}
 .eyebrow{font-size:11px;gap:10px}.eyebrow:before{width:24px;height:2px}
