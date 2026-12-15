@@ -29,8 +29,8 @@ header{background:#09090a;border-bottom:var(--line);position:relative;z-index:2}
 .bar .brand{flex:none}
 .bar .brand img{width:clamp(96px,7.4vw,144px);height:auto}
 .brand i{width:1px;height:var(--divider,clamp(25px,2.8vw,48px));background:#ffffff8c}
-/* Balance the transparent space above TEAM without cropping the logo. */
-.wordmark{margin-bottom:clamp(3px,.25vw,5px)}
+/* Match the visible tops of TEAM and 7, including the PNG's transparent inset. */
+.wordmark{align-self:flex-start;translate:0 1.5%}
 nav{height:100%;gap:clamp(18px,2.38vw,46px)}
 nav a{
   display:flex;align-items:center;gap:.65em;height:100%;
