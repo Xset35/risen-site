@@ -30,12 +30,20 @@ header{background:#09090a;border-bottom:var(--line);position:relative;z-index:2}
 .brand i{width:1px;height:var(--divider);background:#ffffff8c}
 .team-mark{position:relative;container-type:inline-size}
 .wordmark{position:absolute;width:100%;height:auto;top:1.05%;left:0}
-/* Keep the caption sharp at the different logo sizes in the bar, footer and dialog. */
 .community-mark{
-  position:absolute;left:50%;top:80%;width:max-content;white-space:nowrap;
-  transform:translate(-50%,-50%) scaleX(.85);
-  color:#d4d3d4;font-weight:625;font-size:calc(var(--logo, 140px)*.095);font-size:9.5cqw;
-  line-height:1;letter-spacing:.065em;text-transform:uppercase
+  position:absolute;left:50%;top:79%;transform:translate(-50%,-50%);
+  width:max-content;white-space:nowrap;color:#aaa;
+  font-weight:600;font-size:calc(var(--logo, 140px)*.075);font-size:7.5cqw;
+  line-height:1;letter-spacing:.12em;text-transform:uppercase
+}
+@supports (background-clip:text){
+  .community-mark{
+    background:linear-gradient(#fafafa 12%,#c4c4c6 38%,#79797c 64%,#555558 85%);
+    background-clip:text;color:transparent
+  }
+}
+@container (max-width:100px){
+  .community-mark{font-size:8.2cqw;letter-spacing:.045em}
 }
 nav{height:100%;flex:1;justify-content:space-evenly}
 nav a{
