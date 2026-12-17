@@ -28,25 +28,31 @@ header{background:#09090a;border-bottom:var(--line);position:relative;z-index:2}
 .brand{--logo:clamp(96px,7.4vw,144px);flex:none;gap:clamp(13px,1.45vw,22px)}
 .brand>img,.team-mark{width:var(--logo);aspect-ratio:2120/1040}
 .brand i{width:1px;height:var(--divider);background:#ffffff8c}
-/* Both logos occupy the same box. Align the visible ink inside the transparent margins. */
-.team-mark{position:relative;overflow:hidden}
+/* Centre the visible lettering, including the asymmetric transparent margins. */
+.team-mark{position:relative}
 .team-mark img{position:absolute;height:auto}
 .wordmark{width:100%;top:1.05%;left:0}
-.team-mark .community-mark{width:98.97%;height:87%;top:36.5%;left:0.31%}
-nav{height:100%;gap:clamp(18px,2.38vw,46px)}
+.team-mark .community-mark{max-width:none;width:114%;height:88%;top:36%;left:-7.24%;clip-path:inset(40% 0)}
+nav{height:100%;flex:1;justify-content:space-evenly}
 nav a{
   display:flex;align-items:center;gap:.65em;height:100%;
   font-size:var(--bar-text);font-weight:400;line-height:1.3
 }
 nav a svg{width:1.37em;height:1.37em;stroke-width:1.65}
 nav a:is([aria-current],:hover,:focus-visible){color:#ff2626}
+.nav-social{
+  display:flex;align-items:center;width:fit-content;height:var(--divider);
+  padding-inline:clamp(6px,.82vw,16px);border-inline:1px solid #ffffffab
+}
+.nav-social a{justify-content:center;width:clamp(32px,2.25vw,44px);height:44px;padding:0;color:#d3d2d5}
+.nav-social svg{width:clamp(20px,1.32vw,26px);height:auto;aspect-ratio:1}
+.nav-social a:is(:hover,:focus-visible){color:#ff2626}
 .online{
   font-size:var(--bar-text);gap:.35em;font-weight:500;
-  height:var(--divider);border-left:1px solid #ffffffab;
-  padding-left:clamp(16px,2.32vw,44px)
+  height:var(--divider)
 }
 .online i{width:.68em;height:.68em;border-radius:50%;background:#60e536;margin-right:.32em;box-shadow:0 0 10px #63ef4b33}
-@media(min-width:1101px){.online{min-width:12.3em}}
+@media(min-width:1101px){.online{min-width:10.15em}}
 .online b{font-weight:600}
 .online svg{margin-left:.5em}
 .online b:empty{display:none}
@@ -296,7 +302,7 @@ dialog::backdrop{background:#020304dc}
 @media(min-width:1920px){.desk{width:76%}}
 @media(max-width:1230px){
 :root{--pad:3.7%}
-nav{gap:1.7vw}nav a{gap:.5em}
+nav a{gap:.5em}
 .copy{margin-left:4.7%}
 .startcontent{width:44%}.desk{width:76%}
 .actions{gap:20px}.ip{font-size:14px}
@@ -318,13 +324,21 @@ nav{gap:1.7vw}nav a{gap:.5em}
 .side{padding:10px 11px}.topics summary{font-size:15px}
 #archivelist .headline{grid-template-columns:26% auto 16px}.headline b{font-size:16px}
 #toggle{display:block!important;font-size:21px;padding-left:22px}
-.bar .online{margin-left:auto;padding-left:0;border:0}
+.bar .online{margin-left:auto}
+nav.open .nav-social{margin:12px var(--pad);padding-inline:8px}
+nav.open .nav-social a{width:44px}
 nav{display:none;position:absolute;top:100%;background:#0d0e10;width:100%;left:0;height:auto;padding:12px 0;box-shadow:0 12px 24px #0005}
 nav.open{display:block;max-height:calc(100dvh - 100%);overflow-y:auto;z-index:2}
 .bar:has(nav.open) #toggle svg{display:none}
 .bar:has(nav.open) #toggle:before{content:'×';font-size:28px;display:block;width:26px;text-align:right}
 .bar:has(nav.open):after{content:'';position:absolute;top:100%;left:0;right:0;height:100dvh;background:#050508be;z-index:-1}
 nav a{height:auto;gap:12px;padding:12px var(--pad);font-size:16px}
+}
+@media(min-width:541px) and (max-width:1100px){
+  nav:not(.open){display:contents}
+  nav:not(.open)>a{display:none}
+  nav:not(.open) .nav-social{margin-left:auto}
+  nav:not(.open)+.online{margin-left:18px}
 }
 @media(max-width:960px){
 .hero .art{width:min(60%,100% - 356px);height:78%}

@@ -5,10 +5,10 @@
 <title>RISEN — 7 Days to Die</title>
 <meta name="description" content="Сервер RISEN в 7 Days to Die. Скачай лаунчер для Windows, посмотри настройки мира, моды и обновления сборки.">
 <link rel="icon" href="assets/RisenLauncher.ico">
-<link rel="preload" as="image" href="assets/risen-blood-night.webp?v=a3d5db0252">
+<link rel="preload" as="image" href="assets/risen-blood-night.webp?v=7972d61098">
 <link rel="preload" href="assets/type/golostext-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/type/type.css?v=bb47d9f488">
-<link rel="stylesheet" href="site.css?v=3ed0647732">
+<link rel="stylesheet" href="site.css?v=7dda0e21d2">
 <script src="catalog.js?v=e5fdcda419" defer></script>
 <script src="site.js?v=0357ab4e4e" defer></script>
 <script src="server-status.js?v=4382bacd2c" defer></script>
@@ -32,7 +32,12 @@
 <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="6.5" rx="1"/><rect x="2" y="14" width="20" height="6.5" rx="1"/><path d="M5.5 7.25h1m-1 10h1"/></symbol>
 <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
 <symbol id="i-vk" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1 5h4C5.4 10 7.4 12.3 9.3 13V5h3.8v4.7c2.4-.25 4.3-2.7 5-4.7H22c-.65 2.9-3.1 5.7-4.9 6.7 1.8.85 4.6 3.3 5.65 7.3h-4.2c-.9-2.6-2.8-4.6-5.45-4.85V19C5.4 19 1.5 14.3 1 5Z"/></symbol>
-<symbol id="i-dc" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M5.1 4.5q2.1-1 4.2-1.3l.55 1.25a17 17 0 0 1 4.3 0l.55-1.25q2.6.4 4.3 1.3Q23 10 23 17.45q-2.4 2-5.65 3.05L16 18.4l2.2-1.2-.5-.4q-5.7 2.7-11.4 0l-.5.4L8 18.4l-1.35 2.1Q3.4 19.45 1 17.45 1 10 5.1 4.5ZM10 12.65a2 2.35 0 1 1-4 0 2 2.35 0 1 1 4 0Zm8 0a2 2.35 0 1 1-4 0 2 2.35 0 1 1 4 0Z"/></symbol><symbol id="i-pvp" viewBox="0 0 24 24"><path d="m3 2 4.5 2.2 12 13-2.1 2.1-13-12Zm18 0-4.5 2.2L14 7m-6 6-4 4 2.5 2.5 4-4M2 15l7 7M22 15l-7 7M2 22l3-3m14 0 3 3"/></symbol>
+<symbol id="i-dc" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" stroke="none" d="M5.1 4.5q2.1-1 4.2-1.3l.55 1.25a17 17 0 0 1 4.3 0l.55-1.25q2.6.4 4.3 1.3Q23 10 23 17.45q-2.4 2-5.65 3.05L16 18.4l2.2-1.2-.5-.4q-5.7 2.7-11.4 0l-.5.4L8 18.4l-1.35 2.1Q3.4 19.45 1 17.45 1 10 5.1 4.5ZM10 12.65a2 2.35 0 1 1-4 0 2 2.35 0 1 1 4 0Zm8 0a2 2.35 0 1 1-4 0 2 2.35 0 1 1 4 0Z"/></symbol>
+<symbol id="i-pvp" viewBox="0 0 24 24">
+  <path d="M22 2l-1 4L7.5 19.5l-3-3L18 3Z"/>
+  <path fill="#141519" d="M2 2l1 4 13.5 13.5 3-3L6 3Z"/>
+  <path d="M2.5 14.5l7 7M21.5 14.5l-7 7M2 22l4-4m12 0 4 4"/>
+</symbol>
 <symbol id="i-atlas" viewBox="0 0 24 24"><path d="m5 7-3 1.5v13L8 19l8 2.5 6-2V6l-3 1m-11 7v5m8-5v7M17 7c0 3.5-5 8-5 8S7 10.5 7 7a5 5 0 0 1 10 0Z"/><circle cx="12" cy="7" r="1.25"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></symbol>
 <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20v-3m5 3v-8m5 8V8m5 12V3" stroke-width="2.6" stroke-linecap="square"/></symbol></defs></svg>
@@ -44,13 +49,17 @@
   <a href="#start"><svg aria-hidden="true"><use href="#i-play"/></svg>Как начать</a>
   <a href="#news"><svg aria-hidden="true"><use href="#i-history"/></svg>Обновления</a>
   <a href="#faq"><svg aria-hidden="true"><use href="#i-help"/></svg>FAQ</a>
+  <div class="nav-social" role="group" aria-label="Сообщество RISEN">
+    <a href="https://vk.ru/7dtd_risen" aria-label="ВКонтакте" title="ВКонтакте" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-vk"/></svg></a>
+    <a href="https://discord.com/invite/3B7DFuBUQ" aria-label="Discord" title="Discord" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#i-dc"/></svg></a>
+  </div>
 </nav>
 <a href="#world" class="online" id="server-status" data-state="pending" title="Статус сервера"><i></i><span>Проверка…</span><b></b><svg aria-hidden="true"><use href="#i-bars"/></svg></a><button aria-controls="menu" id="toggle" aria-expanded="false" aria-label="Меню"><svg aria-hidden="true"><use href="#i-menu"/></svg></button></div></header>
 <main id="main">
 <div id="home">
 <div id="front">
 <section class="hero">
-<img class="art" src="assets/risen-blood-night.webp?v=a3d5db0252" width="2172" height="724" alt="" fetchpriority="high">
+<img class="art" src="assets/risen-blood-night.webp?v=7972d61098" width="2172" height="724" alt="" fetchpriority="high">
 <div class="copy">
 <div class="eyebrow">PvP-сервер <i>/</i> RISEN</div>
 <h1 aria-label="Доживи до рассвета"><span>Доживи</span> <span>до рассвета</span></h1>
