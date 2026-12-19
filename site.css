@@ -8,7 +8,7 @@ h1,h2,h3,p,dl,dd,ol,ul{margin:0}
 a,button,input{color:inherit;text-decoration:none;font:inherit}
 a,button,summary{cursor:pointer;transition:color .18s,background .18s}
 button,input{background:none;text-align:left;border:0;padding:0}
-a:hover,button:hover,summary:hover{color:#ff534d}
+a:hover,button:hover,summary:hover,.online:hover{color:#ff534d}
 :focus-visible{outline:2px solid #ff6655;outline-offset:3px}
 svg{display:block;width:1.26em;height:1.26em;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 img{display:block;max-width:100%}
@@ -60,7 +60,7 @@ nav a:is([aria-current],:hover,:focus-visible){color:#ff2626}
 .nav-social svg{width:clamp(20px,1.32vw,26px);height:auto;aspect-ratio:1}
 .nav-social a:is(:hover,:focus-visible){color:#ff2626}
 .online{
-  font-size:var(--bar-text);gap:.35em;font-weight:500;
+  font-size:var(--bar-text);gap:.35em;font-weight:500;transition:color .18s;
   height:var(--divider)
 }
 .online i{width:.68em;height:.68em;border-radius:50%;background:#60e536;margin-right:.32em;box-shadow:0 0 10px #63ef4b33}
