@@ -148,11 +148,16 @@ body:has(dialog[open]){overflow:hidden}
 #start,.vista,.radio,.camp,.modalart{position:relative;overflow:hidden;isolation:isolate}
 #start{margin-top:1.6%;background:#09090a;border-block:var(--line)}
 .desk{position:absolute;right:0;top:50%;transform:translateY(-50%);width:73%;aspect-ratio:2.015;overflow:hidden;z-index:-1;mask-image:linear-gradient(to right,transparent,black 45%)}
-.desk img:first-child{width:100%}
+.desk>img:first-child{width:100%}
+/* Keep only the 1120 x 680 app window inside the supplied desktop capture. */
+.desk .launcher-screen img{
+  position:absolute;max-width:none;width:102.767857%;height:auto;
+  left:-0.892857%;top:-4.264706%;
+}
 /* Project the launcher UI onto the four inner corners of the laptop display. */
 .desk{container-type:inline-size}
 .desk .launcher-screen{
-  position:absolute;left:52.6316%;top:25.2277%;width:28%;height:auto;
+  position:absolute;left:52.6316%;top:25.2277%;width:28%;aspect-ratio:1120/680;overflow:hidden;
   border-radius:2% / 3%;transform-origin:0 0;
   transform:perspective(100cqw) matrix3d(0.907526,-0.0429748,0.4014074,0,-0.0815511,0.8834706,0.2009571,0,0,0,1,0,0,0,0,1);
   opacity:.96;filter:brightness(1.13);
